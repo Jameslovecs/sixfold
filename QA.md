@@ -33,3 +33,16 @@ Checked with the supported in-app browser on desktop and a narrow mobile viewpor
 Automated tests cover backup parsing/merging and storage failures; these are not a full cross-browser UI matrix. Offline precache resources are checked, but airplane-mode behavior and installation prompts are browser-dependent. No iOS Safari or Android physical-device test was performed. No advanced calendrical Liu Yao computation is claimed or included.
 
 This checklist contains synthetic test content only. Do not commit real journal exports or private user data.
+
+## English / Simplified Chinese release (v1.1.0)
+
+- 24 automated tests pass, including Chinese content for all 64 figures, unchanged calculation identities, stable topic keys, translation parameter parity, and legacy JSON backup compatibility.
+- Explicit translation calls are restricted to developer-authored messages. Questions and notes are never passed through a translation service or runtime text-replacement pass.
+- Browser: started a manual cast in Chinese, switched to English after three lines, completed the remaining three, and confirmed the original bilingual question and line values survived.
+- Browser: saved a mixed-language note containing the literal UI phrase “Save to journal” and literal HTML characters; switched to Chinese and refreshed. The note remained verbatim, the language preference persisted, and the expected figures (47 and 60) rendered in Chinese.
+- Browser: an entry saved by the original English release still appeared in the Chinese journal with its original English question and translated hexagram labels.
+- Browser: searching “水雷屯” finds hexagram 3 and opens its complete Chinese detail dialog.
+- Browser: the Chinese help page, calculation table, and navigation were inspected. The mobile homepage at 390 px had no horizontal overflow and retained the language selector.
+- No browser console errors or warnings were observed during these checks.
+
+Only English and Simplified Chinese are supported. System-owned controls such as the native date picker use the browser/OS language. Installation metadata and external reference sites may remain in English. Chinese typography uses installed system fonts; glyph appearance varies by device.

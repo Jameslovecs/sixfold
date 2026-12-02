@@ -19,20 +19,21 @@
   <script type="module" src="./app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="Skip to content">Skip to content</a>
   <div class="site-shell">
     <header class="site-header">
       <a class="brand" href="#home" aria-label="Sixfold home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>sixfold<span class="brand-dot">.</span></a>
       <nav aria-label="Main navigation">
-        <a href="#home" data-nav="home">New reading</a>
-        <a href="#journal" data-nav="journal">My journal <span id="journal-count" class="count" hidden>0</span></a>
-        <a href="#explore" data-nav="explore"><span class="nav-desktop">The 64 hexagrams</span><span class="nav-mobile">Hexagrams</span></a>
-        <a href="#guide" data-nav="guide"><span class="nav-desktop">How it works</span><span class="nav-mobile">Guide</span></a>
+        <a href="#home" data-nav="home" data-i18n="New reading">New reading</a>
+        <a href="#journal" data-nav="journal"><span data-i18n="My journal">My journal</span> <span id="journal-count" class="count" hidden>0</span></a>
+        <a href="#explore" data-nav="explore"><span class="nav-desktop" data-i18n="The 64 hexagrams">The 64 hexagrams</span><span class="nav-mobile" data-i18n="Hexagrams">Hexagrams</span></a>
+        <a href="#guide" data-nav="guide"><span class="nav-desktop" data-i18n="How it works">How it works</span><span class="nav-mobile" data-i18n="Guide">Guide</span></a>
       </nav>
-      <span class="header-note"><span class="little-star" aria-hidden="true">✧</span> A moment for yourself</span>
+      <div class="language-switch"><label for="language" class="sr-only">Language / 语言</label><select id="language" name="language"><option value="en" lang="en">English</option><option value="zh-CN" lang="zh-CN">简体中文</option></select></div>
+      <span class="header-note"><span class="little-star" aria-hidden="true">✧</span> <span data-i18n="A moment for yourself">A moment for yourself</span></span>
     </header>
     <main id="main" tabindex="-1"><div class="loading"><span class="eyebrow">SIXFOLD</span><h1>A little perspective.</h1><p>Opening your quiet corner of the internet…</p></div></main>
-    <footer class="site-footer"><a class="brand small" href="#home">sixfold.</a><p>Ancient patterns. Your own perspective.</p><div><a href="#privacy">Privacy & your data</a><a href="https://github.com/Jameslovecs/sixfold" target="_blank" rel="noopener noreferrer">Open source</a><span>Made for reflection.</span></div></footer>
+    <footer class="site-footer"><a class="brand small" href="#home">sixfold.</a><p data-i18n="Ancient patterns. Your own perspective.">Ancient patterns. Your own perspective.</p><div><a href="#privacy" data-i18n="Privacy & your data">Privacy & your data</a><a href="https://github.com/Jameslovecs/sixfold" target="_blank" rel="noopener noreferrer" data-i18n="Open source">Open source</a><span data-i18n="Made for reflection.">Made for reflection.</span></div></footer>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <dialog id="dialog" aria-labelledby="dialog-title"></dialog>

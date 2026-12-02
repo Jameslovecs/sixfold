@@ -1,6 +1,6 @@
 # Sixfold
 
-A free, English-language six-line oracle and private reflection journal.
+A free six-line oracle and private reflection journal in **English and Simplified Chinese (简体中文)**.
 
 **Live app:** https://sixfold-oracle.jamesbonds520.chatgpt.site
 
@@ -16,11 +16,17 @@ A free, English-language six-line oracle and private reflection journal.
 
 No signup, payment, API key, external AI service, or runtime dependency is needed.
 
+### Choose your language / 选择语言
+
+Use the **English / 简体中文** selector in the header on desktop or mobile. The app remembers your choice on this device. You can switch during casting or while reading: your cast, question, and notes stay unchanged. UI labels, all 64 interpretations, help, dialogs, dates, and text downloads follow the selected language. Search accepts Chinese names, English names, pinyin, and numbers in either language.
+
+在页面顶部选择 **简体中文**，即可使用中文界面与六十四卦解读。语言偏好保存在当前设备；切换语言不会重投卦象，也不会翻译或改动你写的问题和笔记。
+
 ## Features
 
 - Digital casting with Web Crypto and fair three-coin probabilities.
 - Physical-coin entry, undo, editable question, and session draft recovery.
-- All 64 hexagrams in King Wen order, with original English reflections.
+- All 64 hexagrams in King Wen order, with original English and Simplified Chinese reflections.
 - Primary, relating, and nuclear hexagram calculations with a visible audit table.
 - Searchable 64-hexagram library.
 - Local journal with notes, actions, revisit dates, outcomes, and search/filtering.
@@ -57,6 +63,8 @@ npm run check
 
 The suite checks all 4,096 possible casts, independent known transformations, all 64 identities, exact coin probabilities, invalid inputs, private share-link encoding, backup round trips, duplicate merges, corrupt data, storage failure, and offline asset completeness. GitHub Actions runs these checks on pushes and pull requests.
 
+Localization tests also verify all 64 Chinese entries, translation parameters, language preference persistence/failure handling, bilingual search, localized text exports, and unchanged user notes and legacy backups.
+
 See [QA.md](QA.md) for the manual browser checks and verification limits.
 
 ## Deploy
@@ -89,7 +97,7 @@ References: [King Wen lookup table](https://en.wikipedia.org/wiki/Hexagram_(I_Ch
 
 ## Data and privacy
 
-Saved journal entries use `localStorage['sixfold.journal.v1']`; the current draft uses `sessionStorage['sixfold.draft.v1']`. No reading content is sent to an application server. The hosting provider can still process ordinary web-request metadata. Local data is **not encrypted** and is accessible to anyone using that browser profile. Clearing browser data or using another browser may lose access; export backups regularly.
+Saved journal entries use `localStorage['sixfold.journal.v1']`; the current draft uses `sessionStorage['sixfold.draft.v1']`. The language preference is stored separately in `localStorage['sixfold.language.v1']`, with English as the default. If preference storage is blocked, switching still works for the current visit. Language changes do not alter the journal schema or translate user input. JSON backups remain compatible across languages. No reading content is sent to an application server. The hosting provider can still process ordinary web-request metadata. Local data is **not encrypted** and is accessible to anyone using that browser profile. Clearing browser data or using another browser may lose access; export backups regularly.
 
 Imports are capped at 10 MB and 1,000 entries, validated before writing, and merged by identifier. Existing local entries win conflicts. Corrupt saved data is not silently overwritten; the privacy screen offers raw recovery download and an explicit reset. Share links carry only line values. Exported files include private questions and notes.
 
@@ -104,10 +112,15 @@ dist/
   app.js              Routing, views, input handling, journal UI
   engine.js           Pure casting and transformation functions
   data.js             Trigrams, King Wen mapping, 64 original reflections
+  data-zh.js          Chinese hexagram reflections, topics and line prompts
+  messages-zh.js      Chinese UI message catalog, keyed by English source text
+  i18n.js             Language preference, explicit translations, localized views
+  reading-export.js   Localized plain-text export; user content stays verbatim
   storage.js          Validation, backups, merge, storage persistence
   sw.js               Offline app-shell caching
   assets/             Local fonts, licenses, icons, social image
 scripts/serve.mjs      Dependency-free local HTTP server
+scripts/check.mjs      Syntax checks for every browser JavaScript module
 tests/                Node built-in test runner suites
 ```
 
