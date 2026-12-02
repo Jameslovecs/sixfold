@@ -46,3 +46,17 @@ This checklist contains synthetic test content only. Do not commit real journal 
 - No browser console errors or warnings were observed during these checks.
 
 Only English and Simplified Chinese are supported. System-owned controls such as the native date picker use the browser/OS language. Installation metadata and external reference sites may remain in English. Chinese typography uses installed system fonts; glyph appearance varies by device.
+
+## Question-led guidance release (v1.2.0)
+
+- 41 automated tests pass. In addition to calculation/storage/localization checks, they exercise roughly 50 bilingual routing variants, local negation, hypothetical versus received offers, employer aliases, multiple-employer ambiguity, final interviews, no-contact boundaries, and unlaunched products without users.
+- The screenshot case, `How to get offer from OAI?`, is recognized as a job application even with the `growth` topic. The fixture `[8,8,6,7,6,8]` produces 16 → 31, changing lines 3 and 5. The advice identifies the missing role/stage and provides a requirements/evidence preparation plan with an official OpenAI source link.
+- Same-cast stage/role tests verify different plans for preparing, interviewing, and waiting, including product versus engineering examples. Separate tests ensure the practical plan does not claim to be determined by the random cast, while the symbolic application changes with the hexagram.
+- Browser: manually cast the screenshot fixture in Chinese; confirmed the answer and three concrete actions appear before the figures.
+- Browser: opened refinement, chose interview/product/time-limited, switched to English before applying, and verified all in-progress choices remained. Applied, copied the plan into the action field, added a synthetic mixed-language note with literal HTML characters, saved, and reloaded. Context, cast, note, action, and saved status persisted.
+- Browser: switching back to Chinese preserves the original chosen-action text. Attempting to replace it with the Chinese plan asks first; keeping the existing action leaves it intact.
+- Browser: changed the question to “明天是 OpenAI 产品经理终面，我该准备什么？” with automatic recognition. The updated answer uses a product case and short practice, with the same two changing lines and unchanged saved notes.
+- Browser: source explanation and official interview-guide link are present. Desktop and 390 px layouts have no horizontal overflow; three action cards stack on narrow screens. No application console errors or warnings were observed.
+- Backup tests cover optional normalized context while preserving legacy entries without context. HTML-escaping tests cover user target fields, and exports include the practical plan and source links.
+
+Recognition remains bounded local rules, not general language-model understanding. Users can correct supported situations in the refinement form; unfamiliar questions request more context. Curated guidance is recomputed with the current release, while user notes and chosen actions remain unchanged. A text download keeps a fixed snapshot. Source pages can change after the stated review date. Physical-device and airplane-mode limitations above still apply.

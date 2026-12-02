@@ -8,11 +8,11 @@ A free six-line oracle and private reflection journal in **English and Simplifie
 
 ## Use it now
 
-1. Bring a question, or hold it privately in mind.
+1. Enter a concrete question: your goal, current stage, and next decision. A blank question still lets you explore the cast, but cannot produce a tailored plan.
 2. Choose digital coins or enter results from three physical coins.
 3. Cast six lines, from the bottom up.
-4. Explore the primary hexagram, changing positions, and relating hexagram.
-5. Save a reflection, choose a next step, and revisit it in your journal.
+4. Read the question-led answer and three actionable steps. Use **Refine this answer** to correct the situation, role, stage, target, or constraint without recasting.
+5. Explore how the symbols relate to your question, add the plan to your journal, and revisit the result.
 
 No signup, payment, API key, external AI service, or runtime dependency is needed.
 
@@ -21,6 +21,14 @@ No signup, payment, API key, external AI service, or runtime dependency is neede
 Use the **English / 简体中文** selector in the header on desktop or mobile. The app remembers your choice on this device. You can switch during casting or while reading: your cast, question, and notes stay unchanged. UI labels, all 64 interpretations, help, dialogs, dates, and text downloads follow the selected language. Search accepts Chinese names, English names, pinyin, and numbers in either language.
 
 在页面顶部选择 **简体中文**，即可使用中文界面与六十四卦解读。语言偏好保存在当前设备；切换语言不会重投卦象，也不会翻译或改动你写的问题和笔记。
+
+## Question-led guidance (v1.2)
+
+The answer comes before the hexagrams. Local bilingual rules recognize job applications, product validation, relationships, decisions, and study questions. Application stage and role change the plan; an OpenAI PM interview produces different advice from a first application or waiting after a final round. Each plan has three actions, completion checks, a main trap, and an evidence-based progress check. Sources and the research date are available in the reading.
+
+This is an inspectable, curated guidance system, **not live AI or live per-question web research**. Recognition is deliberately limited and can be corrected in the form. Unknown questions ask for concrete context. The selected topic is not treated as evidence of intent. The 64 bilingual symbolic lenses add editorial applications to the practical plan; they do not determine hiring odds, other people’s feelings, or future dates.
+
+See [the research and editorial method](docs/INTERPRETATION.md) for source notes, examples, and limitations.
 
 ## Features
 
@@ -97,7 +105,7 @@ References: [King Wen lookup table](https://en.wikipedia.org/wiki/Hexagram_(I_Ch
 
 ## Data and privacy
 
-Saved journal entries use `localStorage['sixfold.journal.v1']`; the current draft uses `sessionStorage['sixfold.draft.v1']`. The language preference is stored separately in `localStorage['sixfold.language.v1']`, with English as the default. If preference storage is blocked, switching still works for the current visit. Language changes do not alter the journal schema or translate user input. JSON backups remain compatible across languages. No reading content is sent to an application server. The hosting provider can still process ordinary web-request metadata. Local data is **not encrypted** and is accessible to anyone using that browser profile. Clearing browser data or using another browser may lose access; export backups regularly.
+Saved journal entries use `localStorage['sixfold.journal.v1']`; the current draft uses `sessionStorage['sixfold.draft.v1']`. The language preference is stored separately in `localStorage['sixfold.language.v1']`, with English as the default. If preference storage is blocked, switching still works for the current visit. Language changes do not alter the journal schema or translate user input. JSON backups remain compatible across languages. Optional `context` fields store refinement choices in the existing v1 format; older entries without them remain valid. Questions and saved notes are never rewritten automatically. No reading content is sent to an application server. The hosting provider can still process ordinary web-request metadata. Local data is **not encrypted** and is accessible to anyone using that browser profile. Clearing browser data or using another browser may lose access; export backups regularly.
 
 Imports are capped at 10 MB and 1,000 entries, validated before writing, and merged by identifier. Existing local entries win conflicts. Corrupt saved data is not silently overwritten; the privacy screen offers raw recovery download and an explicit reset. Share links carry only line values. Exported files include private questions and notes.
 
@@ -116,6 +124,10 @@ dist/
   messages-zh.js      Chinese UI message catalog, keyed by English source text
   i18n.js             Language preference, explicit translations, localized views
   reading-export.js   Localized plain-text export; user content stays verbatim
+  context.js          Bilingual scenario recognition and validated context
+  guidance.js         Stage/role-specific practical plans and source notes
+  guidance-view.js    Refinement form, reading panels, and plan export
+  hex-lenses.js       64 original bilingual symbolic lenses
   storage.js          Validation, backups, merge, storage persistence
   sw.js               Offline app-shell caching
   assets/             Local fonts, licenses, icons, social image

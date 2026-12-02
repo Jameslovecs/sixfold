@@ -1,3 +1,4 @@
+import { guidanceText } from './guidance-view.js';
 import { readLines as calculateReading } from './engine.js';
 import { tr, getLanguage, localeData, localizeReading } from './i18n.js';
 const readLines = lines => localizeReading(calculateReading(lines));
@@ -9,6 +10,7 @@ export function readingText(e) {
   return [
     tr('SIXFOLD — A moment of perspective'), `${dateLabel(e.createdAt)} · ${TOPICS[e.topic].name}`, '',
     tr('QUESTION'), e.question || tr('(Held in mind)'), '',
+    guidanceText(e,r), '',
     tr('CAST (bottom to top)'), e.lines.join(', '), '',
     `${tr('PRIMARY:')} ${r.primary.number}. ${r.primary.name}`, r.primary.theme, r.primary.reflection, '',
     tr('A QUESTION TO SIT WITH'), r.primary.question, '',

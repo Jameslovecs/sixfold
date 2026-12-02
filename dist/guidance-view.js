@@ -1,0 +1,34 @@
+import { getLanguage, tr } from './i18n.js';
+import { CONTEXT_OPTIONS, contextLabel, inferContext } from './context.js';
+import { interpretQuestion, GUIDANCE_VERSION } from './guidance.js';
+const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const options=(values,selected)=>Object.entries(values).map(([key,pair])=>`<option value="${key}" ${key===selected?'selected':''}>${esc(pair[getLanguage()==='zh-CN'?1:0])}</option>`).join('');
+export function contextFields(entry,context=inferContext(entry.question,entry.context)) {
+  const c=context,stages=CONTEXT_OPTIONS.stage[c.intent];
+  return `<div class="context-fields"><div><label for="context-stage">${tr('Current stage')}</label><select id="context-stage" name="stage">${options(stages,c.stage)}</select></div>${c.intent==='job'?`<div><label for="context-role">${tr('Target role')}</label><select id="context-role" name="role">${options(CONTEXT_OPTIONS.role,c.role)}</select></div>`:''}<div><label for="context-target">${c.intent==='job'?tr('Company or team'):tr('Name the target (optional)')}</label><input id="context-target" name="target" maxlength="100" value="${esc(c.target)}" placeholder="${c.intent==='job'?'OpenAI':tr('A project, person, or option')}"></div><div><label for="context-constraint">${tr('Main constraint')}</label><select id="context-constraint" name="constraint">${options(CONTEXT_OPTIONS.constraint,c.constraint)}</select></div></div>`;
+}
+export function guidanceView(entry,reading){
+  const g=interpretQuestion(entry,reading,getLanguage());
+  return `<section id="question-answer" class="panel question-answer" aria-labelledby="answer-title"><div class="answer-heading"><span class="eyebrow">${tr('ANSWERING YOUR QUESTION')}</span><span class="scenario-tag">${esc(g.scenario)}</span></div><h2 id="answer-title">${esc(g.headline)}</h2><p class="direct-answer">${esc(g.answer)}</p>
+  <div class="context-summary"><span>${tr('Based on:')}</span>${g.context.target?`<span>${esc(g.context.target)}</span>`:''}${g.context.intent==='job'?`<span>${esc(g.roleLabel)}</span>`:''}<span>${esc(g.stageLabel)}</span></div>
+  ${g.assumptions.length?`<ul class="assumptions">${g.assumptions.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
+  <details class="context-refiner" ${g.context.intent==='general'?'open':''}><summary>${tr('Refine this answer · no new cast needed')}</summary><form id="context-form"><p class="small-copy">${esc(g.followup)}</p><label for="context-question">${tr('Your question')}</label><textarea id="context-question" name="question" maxlength="600">${esc(entry.question)}</textarea><label for="context-intent">${tr('What is this question about?')}</label><select id="context-intent" name="intent">${options(CONTEXT_OPTIONS.intent,entry.context?.intent||'auto')}</select><div id="context-fields">${contextFields(entry,g.context)}</div><p class="small-copy">${tr('These details stay in this browser. Applying them updates this reading; the six lines stay the same.')}</p><button type="submit" class="btn primary">${tr('Update my answer')}</button></form></details>
+  <div class="action-header"><h3>${tr('What to do next')}</h3><span>${tr('Suggested plan · adjust to your deadline')}</span></div><ol class="action-plan">${g.steps.map((s,index)=>`<li><div class="plan-step-heading"><span class="plan-index" aria-hidden="true">${index+1}</span><div><span class="plan-when">${esc(s.when)}</span><h4>${esc(s.title)}</h4></div></div><p>${esc(s.body)}</p><p class="done-check"><strong>${tr('Done when:')}</strong> ${esc(s.done)}</p></li>`).join('')}</ol>
+  <div class="reality-checks"><div><h3>${tr('The main trap')}</h3><p>${esc(g.risk)}</p></div><div><h3>${tr('How to judge progress')}</h3><p>${esc(g.checkpoint)}</p></div></div>
+  <div class="plan-save"><button class="btn secondary small-btn" data-action="use-plan">${tr('Use this plan in my journal')}</button><p class="small-copy">${tr('Add the steps to your chosen action, then save the reading.')}</p></div>
+  <p class="answer-limit">${esc(g.limit)}</p>
+  <details class="details-block answer-sources"><summary>${tr('Why this advice · sources & limits')}</summary><div class="details-content"><p>${tr('The question and your selected details choose the practical plan. Hexagrams add a separate symbolic lens. These are locally prepared recommendations, not a live AI reading or a live web search.')}</p>${g.sources.length?`<ul class="source-list">${g.sources.map(s=>`<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a><p>${esc(s.note)}</p></li>`).join('')}</ul>`:''}<p>${tr('Research reviewed:')} ${GUIDANCE_VERSION}. ${tr('The suggested steps and timeboxes are Sixfold’s editorial advice, not requirements from the sources. Check the original source for updates.')}</p><p>${tr('Traditional Liu Yao also uses specific methods such as Na Jia, Six Relatives, and calendrical relationships. Those layers are not calculated here.')}</p></div></details></section>`;
+}
+export function lensView(entry,reading){
+  const g=interpretQuestion(entry,reading,getLanguage());
+  if(!g.lenses.length)return '';
+  return `<section class="panel question-lenses"><span class="eyebrow">${tr('HOW THE CAST RELATES TO YOUR QUESTION')}</span><h2>${tr('A symbolic lens on your next step')}</h2>${g.lenses.map(l=>`<div class="question-lens"><h3>${tr(l.position==='primary'?'Primary:':'Relating:')} ${l.number} · ${esc(l.name)}</h3><p>${esc(l.meaning)}</p><div class="lens-application"><span>${tr('Applied to your question:')}</span><p>${esc(l.application)}</p></div></div>`).join('')}<p class="small-copy">${esc(g.lensMethod)}</p>${[reading.primary.number,reading.relating?.number].some(n=>n===16||n===31)?`<p class="small-copy">${tr('Historical text:')} ${[reading.primary,reading.relating].filter(h=>h&&[16,31].includes(h.number)).map(h=>`<a class="text-button" href="https://zh.wikisource.org/wiki/周易/${h.number===16?'豫':'咸'}" target="_blank" rel="noopener noreferrer">${esc(h.name)}</a>`).join(' · ')}</p>`:''}</section>`;
+}
+export function actionPlanText(entry,reading){
+  const g=interpretQuestion(entry,reading,getLanguage());
+  return g.steps.map((s,i)=>`${i+1}. ${s.title}: ${s.body}\n${tr('Done when:')} ${s.done}`).join('\n\n').slice(0,2000);
+}
+export function guidanceText(entry,reading){
+  const g=interpretQuestion(entry,reading,getLanguage());
+  return [tr('ANSWERING YOUR QUESTION'),g.headline,g.answer,'',...g.assumptions,'',tr('What to do next'),...g.steps.flatMap((s,i)=>[`${i+1}. ${s.when} · ${s.title}`,s.body,`${tr('Done when:')} ${s.done}`,'']),tr('The main trap'),g.risk,'',tr('How to judge progress'),g.checkpoint,'',tr('HOW THE CAST RELATES TO YOUR QUESTION'),...g.lenses.flatMap(l=>[`${l.number} · ${l.name}`,l.meaning,l.application]),g.lensMethod,'',g.limit,'',...g.sources.flatMap(s=>[s.title,s.note,s.url]),`${tr('Research reviewed:')} ${g.version}`].join('\n');
+}

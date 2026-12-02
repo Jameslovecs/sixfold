@@ -1,3 +1,4 @@
+import { cleanContext } from './context.js';
 import { validateLines, TOPICS } from './engine.js';
 
 export const STORAGE_KEY = 'sixfold.journal.v1';
@@ -9,6 +10,7 @@ export function cleanEntry(entry) {
   validateLines(entry.lines);
   if (typeof entry.id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(entry.id)) throw new Error('Invalid entry identifier.');
   if (typeof entry.createdAt !== 'string' || !Number.isFinite(Date.parse(entry.createdAt))) throw new Error('Invalid entry date.');
+  const context = cleanContext(entry.context);
   const reviewDate = text(entry.reviewDate, 10);
   if (reviewDate && (!/^\d{4}-\d{2}-\d{2}$/.test(reviewDate) || !Number.isFinite(Date.parse(reviewDate)))) throw new Error('Invalid review date.');
   return {
@@ -16,7 +18,8 @@ export function cleanEntry(entry) {
     question: text(entry.question, 600), topic: Object.hasOwn(TOPICS, entry.topic) ? entry.topic : 'general',
     lines: [...entry.lines], method: ['digital', 'manual', 'shared', 'sample'].includes(entry.method) ? entry.method : 'manual',
     notes: text(entry.notes, 10000), action: text(entry.action, 2000),
-    outcome: text(entry.outcome, 10000), reviewed: entry.reviewed === true, reviewDate
+    outcome: text(entry.outcome, 10000), reviewed: entry.reviewed === true, reviewDate,
+    ...(context ? { context } : {})
   };
 }
 

@@ -70,11 +70,11 @@ const entries = [
 export const HEXAGRAMS_ZH = entries.map(([name, theme, reflection, question, action], i) => ({ number: i + 1, name, theme, reflection, question, action }));
 export const TRIGRAM_NAMES_ZH = ['天（乾）','泽（兑）','火（离）','雷（震）','风（巽）','水（坎）','山（艮）','地（坤）'];
 export const TOPICS_ZH = {
-  general: {name:'生活与方向',question:'在接下来的人生阶段，我最该关注什么？',prompt:'在这件事中，什么是你可以掌握的？又有什么是你试图掌控、却不由你决定的？',action:'选择一个你能在未来七天内尝试、并可随时调整的小步骤。'},
-  work: {name:'工作与事业',question:'做出下一次职业选择前，我应该考虑什么？',prompt:'对于这个机会，你的哪一个假设可以通过谈话或小实验来验证？',action:'写下一个仍需了解的事实，再想想谁或什么资料能够帮助你。'},
-  relationships: {name:'感情与关系',question:'我怎样才能更清楚地面对这段关系？',prompt:'哪些信息来自直接沟通？哪些只是你对另一个人的猜测？',action:'准备一个诚实、尊重对方的问题，不要求对方给出特定答案。'},
-  projects: {name:'创意与项目',question:'把这个想法付诸实践时，我应该注意什么？',prompt:'这个想法最小的可行版本是什么？它能够让你学到什么？',action:'设定一个小实验、一个时间范围，以及帮助你决定继续或调整的信号。'},
-  growth: {name:'个人成长',question:'我准备理解或改变哪一种反复出现的模式？',prompt:'哪些习惯正在帮助你？哪些已不再适合你想要的生活？',action:'选择一个做得到的练习和一次回顾时间，先观察，不急着评判结果。'}
+  general: {name:'生活与方向',question:'在两个定居城市之间，我该如何选择？',prompt:'在这件事中，什么是你可以掌握的？又有什么是你试图掌控、却不由你决定的？',action:'选择一个你能在未来七天内尝试、并可随时调整的小步骤。'},
+  work: {name:'工作与事业',question:'我想找工程开发岗位，还没投递，应该先准备什么？',prompt:'对于这个机会，你的哪一个假设可以通过谈话或小实验来验证？',action:'写下一个仍需了解的事实，再想想谁或什么资料能够帮助你。'},
+  relationships: {name:'感情与关系',question:'我和伴侣对出行计划有分歧，该怎样开始沟通？',prompt:'哪些信息来自直接沟通？哪些只是你对另一个人的猜测？',action:'准备一个诚实、尊重对方的问题，不要求对方给出特定答案。'},
+  projects: {name:'创意与项目',question:'我有一个产品想法，还没有用户，应该先验证什么？',prompt:'这个想法最小的可行版本是什么？它能够让你学到什么？',action:'设定一个小实验、一个时间范围，以及帮助你决定继续或调整的信号。'},
+  growth: {name:'个人成长',question:'下个月要考试，但学过的内容总是忘记，该怎么调整？',prompt:'哪些习惯正在帮助你？哪些已不再适合你想要的生活？',action:'选择一个做得到的练习和一次回顾时间，先观察，不急着评判结果。'}
 };
 export const LINE_TYPES_ZH = {
   6:{name:'老阴（动爻）',detail:'阴爻变为阳爻'},7:{name:'少阳（静爻）',detail:'阳爻保持不变'},

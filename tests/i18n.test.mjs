@@ -78,7 +78,7 @@ test('Chinese and English exports preserve user text verbatim and retain backup 
   assert.deepEqual(mergeBackup([],original),[entry]);
 });
 test('all static UI message calls and shell labels have Chinese translations',async()=>{
-  for(const file of ['app.js','reading-export.js']){
+  for(const file of ['app.js','reading-export.js','guidance-view.js']){
     const src=await readFile(new URL(`../dist/${file}`,import.meta.url),'utf8');
     for(const match of src.matchAll(/\btr\(\s*("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g)){
       const raw=match[1];const key=raw.startsWith('"')?JSON.parse(raw):raw.slice(1,-1);
