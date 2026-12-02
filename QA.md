@@ -60,3 +60,18 @@ Only English and Simplified Chinese are supported. System-owned controls such as
 - Backup tests cover optional normalized context while preserving legacy entries without context. HTML-escaping tests cover user target fields, and exports include the practical plan and source links.
 
 Recognition remains bounded local rules, not general language-model understanding. Users can correct supported situations in the refinement form; unfamiliar questions request more context. Curated guidance is recomputed with the current release, while user notes and chosen actions remain unchanged. A text download keeps a fixed snapshot. Source pages can change after the stated review date. Physical-device and airplane-mode limitations above still apply.
+
+## Time scope release (v1.3.0)
+
+- All 54 automated tests and all browser-module syntax checks pass.
+- Automated coverage adds bilingual half-year recognition, fixed cast-date anchoring, expired windows, explicit scope precedence, leap years/month-end arithmetic, invalid/custom deadlines, short-period review bounds, and ambiguous/past/resource/negated durations.
+- Reasoning cases check unknown versus supplied environments, hypothetical/resolved conditions, existing fixed salary, already-received offers, and a currently met savings goal that becomes a shortfall under negative monthly surplus.
+- Calculation fixtures cover 12,000 target / 0 saved / 1,000 monthly: six months produces a 6,000 gap; twelve months covers the goal. Missing inputs produce no calculation. Invalid dates do not produce a scoped verdict in exported text.
+- Backup, escaped HTML, and text-export checks cover all new context fields. The export's UTC date matches its window even around local midnight.
+- Browser: cast `[8,8,6,7,6,8]` for a synthetic six-month income question. The result gives 16 → 31, 2026-12-02–2027-06-02, supplied obstacles, their provenance, and review date 2027-01-01.
+- Browser: filled the optional savings inputs, switched from Chinese to English before applying, and verified the values survived and showed a 6,000 gap / 2,000 required monthly pace.
+- Browser: refined the same cast to three months. The dates changed to 2026-12-02–2027-03-02 and the calculation to a 9,000 gap / 4,000 required monthly pace.
+- Browser: used the proposed review date, saved, refreshed, and switched back to Chinese. The period, all three amounts, review date, and original question persisted.
+- Browser: inspected the Chinese assessment on a 390 × 844 viewport; document width remained 390 px, with readable stacked reasons and controls. The viewport was reset after testing.
+
+Recognition still uses explicit local rules. No paid service, live model, investment-return assumption, or full traditional calendrical event-timing system was added. Manual condition selectors correct unsupported wording. The projection assumes the entered monthly amount remains available; it does not model within-month cash flow, taxes, inflation, or currency conversion.

@@ -9,9 +9,9 @@ A free six-line oracle and private reflection journal in **English and Simplifie
 ## Use it now
 
 1. Enter a concrete question: your goal, current stage, and next decision. A blank question still lets you explore the cast, but cannot produce a tailored plan.
-2. Choose digital coins or enter results from three physical coins.
+2. Choose a time scope (one day to one year, or a custom end date), then digital coins or results from three physical coins. Automatic scope recognizes wording such as “within six months” or “未来半年”; otherwise it clearly uses a provisional three months.
 3. Cast six lines, from the bottom up.
-4. Read the question-led answer and three actionable steps. Use **Refine this answer** to correct the situation, role, stage, target, or constraint without recasting.
+4. Read the assessment for that window, why it was made, what would change it, a review date, and three actionable steps. Use **Refine this answer** to correct the situation, stage, goal, conditions, or time scope without recasting.
 5. Explore how the symbols relate to your question, add the plan to your journal, and revisit the result.
 
 No signup, payment, API key, external AI service, or runtime dependency is needed.
@@ -22,9 +22,13 @@ Use the **English / 简体中文** selector in the header on desktop or mobile. 
 
 在页面顶部选择 **简体中文**，即可使用中文界面与六十四卦解读。语言偏好保存在当前设备；切换语言不会重投卦象，也不会翻译或改动你写的问题和笔记。
 
-## Question-led guidance (v1.2)
+## Question-led guidance with time scope (v1.3)
 
-The answer comes before the hexagrams. Local bilingual rules recognize job applications, product validation, relationships, decisions, and study questions. Application stage and role change the plan; an OpenAI PM interview produces different advice from a first application or waiting after a final round. Each plan has three actions, completion checks, a main trap, and an evidence-based progress check. Sources and the research date are available in the reading.
+The answer comes before the hexagrams. Local bilingual rules recognize job applications, income/savings goals, product validation, relationships, decisions, and study questions. Application stage and role change the plan; an OpenAI PM interview produces different advice from a first application or waiting after a final round. Each plan has three actions, completion checks, a main trap, and an evidence-based progress check. Sources and the research date are available in the reading.
+
+Every assessment has a visible start/end date anchored to the original cast's UTC date. Reopening an old reading does not roll the window forward. Reasons distinguish your stated conditions, arithmetic, and missing information. The app does not invent an unfavorable environment or predict an event date. A review date can be added to the journal in one click.
+
+For a savings goal, optionally enter the target, amount already set aside, and monthly surplus after expenses, all in the same currency. Example: 12,000 target, 0 saved, and 1,000 per month over six months gives a 6,000 gap and a required pace of 2,000 per month. This is a conditional budget calculation with no assumed investment returns or windfalls. Changing the period recalculates it. Inputs stay in your browser.
 
 This is an inspectable, curated guidance system, **not live AI or live per-question web research**. Recognition is deliberately limited and can be corrected in the form. Unknown questions ask for concrete context. The selected topic is not treated as evidence of intent. The 64 bilingual symbolic lenses add editorial applications to the practical plan; they do not determine hiring odds, other people’s feelings, or future dates.
 
@@ -127,6 +131,10 @@ dist/
   context.js          Bilingual scenario recognition and validated context
   guidance.js         Stage/role-specific practical plans and source notes
   guidance-view.js    Refinement form, reading panels, and plan export
+  timeframe.js        Fixed calendar windows and bounded bilingual recognition
+  outlook.js          Conditional assessments, reasons, and savings arithmetic
+  outlook-view.js     Time scope controls, assessment panel, and text export
+  wealth-guidance.js  Income/savings questions and practical next steps
   hex-lenses.js       64 original bilingual symbolic lenses
   storage.js          Validation, backups, merge, storage persistence
   sw.js               Offline app-shell caching

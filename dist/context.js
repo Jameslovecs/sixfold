@@ -1,9 +1,11 @@
+import { HORIZON_OPTIONS, validDay } from './timeframe.js';
 // Local, inspectable routing. These rules infer a scenario, not a person's facts or future.
 export const CONTEXT_OPTIONS = {
-  intent: {auto:['Recognize from my question','根据问题识别'],job:['Job application','求职 / 拿 offer'],launch:['Product or business','产品 / 创业'],relationship:['Relationship or conversation','关系 / 沟通'],choice:['Compare a decision','选择 / 去留'],study:['Learning or exam','学习 / 考试'],general:['Help clarify my question','帮我把问题说清楚']},
+  intent: {auto:['Recognize from my question','根据问题识别'],job:['Job application','求职 / 拿 offer'],wealth:['Income or savings','增收 / 财富目标'],launch:['Product or business','产品 / 创业'],relationship:['Relationship or conversation','关系 / 沟通'],choice:['Compare a decision','选择 / 去留'],study:['Learning or exam','学习 / 考试'],general:['Help clarify my question','帮我把问题说清楚']},
   role: {auto:['Role not specified','尚未说明岗位'],engineering:['Engineering','工程 / 开发'],research:['Research','研究'],product:['Product','产品'],design:['Design','设计'],operations:['Business / operations','业务 / 运营']},
   stage: {
     job:{auto:['Stage not specified','尚未说明阶段'],preparing:['Preparing to apply','准备投递'],applied:['Applied, no interview yet','已投递，尚未面试'],interview:['Interview scheduled','已安排面试'],waiting:['Waiting after interviews','面试后等待结果'],offer:['Offer received','已收到 offer'],rejected:['Rejected / trying again','被拒 / 准备再申请']},
+    wealth:{auto:['Income path not specified','尚未说明收入来源'],salary:['Salary / employment','工资 / 职业收入'],sideincome:['A side income','副业收入'],business:['Business income','经营收入']},
     launch:{auto:['Stage not specified','尚未说明阶段'],idea:['Idea, no users yet','有想法，尚无用户'],prototype:['Prototype ready','已有原型'],launched:['Launched, looking for traction','已上线，寻找用户']},
     relationship:{auto:['Situation not specified','尚未说明情况'],contact:['Want to get closer','想进一步了解对方'],conflict:['A disagreement','有分歧或矛盾'],reconnect:['Considering reconnecting','考虑重新联系'],boundary:['A boundary was set','已有明确边界']},
     choice:{auto:['Options not specified','尚未说明选项'],compare:['Comparing options','比较不同选择'],leave:['Considering leaving a job','考虑离职'],commit:['Before a commitment','做出承诺前']},
@@ -11,6 +13,8 @@ export const CONTEXT_OPTIONS = {
     general:{auto:['Add a concrete question','补充一个具体问题']},
     sensitive:{auto:['Use real-world evidence','需要现实信息']}
   },
+  environment:{auto:['Environment not specified','尚未说明外部条件'],constrained:['External conditions are restrictive','外部条件受限'],supportive:['External conditions are supportive','外部条件有支持']},
+  progress:{auto:['Progress not specified','尚未说明进展'],none:['No verified path yet','尚未验证可行路径'],early:['Some early evidence','已有初步进展'],working:['Sustained, verifiable progress','已有持续可验证进展']},
   constraint:{none:['No constraint specified','尚未说明限制'],time:['Very little time','时间紧'],budget:['Limited budget','预算有限'],experience:['Little relevant experience','相关经验不足']}
 };
 const valid = (map,v,fallback='auto') => typeof v==='string' && Object.hasOwn(map,v) ? v : fallback;
@@ -18,7 +22,13 @@ export function cleanContext(raw) {
   if (!raw || typeof raw!=='object' || Array.isArray(raw)) return undefined;
   const intent=valid(CONTEXT_OPTIONS.intent,raw.intent);
   const allStages=Object.assign({},...Object.values(CONTEXT_OPTIONS.stage));
-  return {intent,stage:valid(allStages,raw.stage),role:valid(CONTEXT_OPTIONS.role,raw.role),target:typeof raw.target==='string'?raw.target.trim().slice(0,100):'',constraint:valid(CONTEXT_OPTIONS.constraint,raw.constraint,'none')};
+  const result={intent,stage:valid(allStages,raw.stage),role:valid(CONTEXT_OPTIONS.role,raw.role),target:typeof raw.target==='string'?raw.target.trim().slice(0,100):'',constraint:valid(CONTEXT_OPTIONS.constraint,raw.constraint,'none')};
+  for(const field of ['environment','progress'])if(Object.hasOwn(raw,field))result[field]=valid(CONTEXT_OPTIONS[field],raw[field]);
+  if(Object.hasOwn(raw,'timeframe'))result.timeframe=valid(HORIZON_OPTIONS,raw.timeframe);
+  if(Object.hasOwn(raw,'deadline'))result.deadline=validDay(raw.deadline)?raw.deadline:'';
+  for(const [key,max] of [['conditions',400],['goal',160]])if(Object.hasOwn(raw,key))result[key]=typeof raw[key]==='string'?raw[key].trim().slice(0,max):'';
+  for(const key of ['goalAmount','currentSaved','monthlyAvailable'])if(Object.hasOwn(raw,key)){const value=typeof raw[key]==='string'?raw[key].trim():typeof raw[key]==='number'?String(raw[key]):'';const n=Number(value);result[key]=value&&/^-?\d+(?:\.\d{1,2})?$/.test(value)&&Number.isFinite(n)&&Math.abs(n)<=1e12&&(key==='monthlyAvailable'||n>=0)?String(n):'';}
+  return result;
 }
 export const contextLabel=(group,key,locale='en') => group[key]?.[locale==='zh-CN'?1:0] || '';
 const matches=(s,re)=>re.test(s);
@@ -63,6 +73,7 @@ export function inferContext(question='',raw={}) {
   else if(boundary)intent='relationship';
   else if(leaveQuestion||offerDecision||matches(q,/(?:\b(?:choose between|choosing between|which offer|job offers)\b|两个.*offer|选哪|选择.*还是|去.*还是)/i)){intent='choice';stage=leaveQuestion?'leave':'compare';}
   else if(jobQuestion) intent='job';
+  else if(matches(q,/(?:发财|财运|增收|加薪|涨薪|收入|赚钱|存钱|存下|攒钱|财富|\b(?:get rich|wealthy|wealth|make more money|increase my income|earn more|saving|savings? goal|save money|save for|save \d)\b)/i)) intent='wealth';
   else if(matches(q,/(?:\b(?:relationship|partner|boyfriend|girlfriend|ex|crush|date|dating|reconnect|breakup|marry|marriage|love|apologize|argument)\b|感情|恋爱|分手|复合|前任|喜欢我|表白|对象|伴侣|结婚|吵架|沟通|道歉)/i)) intent='relationship';
   else if(matches(q,/(?:\b(?:exam|study|studying|learn|learning|course|university|school|ielts|toefl)\b|学习|考试|考研|备考|雅思|托福|大学|学校)/i)) intent='study';
   else if(matches(q,/(?:\b(?:startup|business|launch|launched|product|mvp|customers?|users?|creative project)\b|创业|产品|上线|客户|用户|项目|生意)/i)) intent='launch';
@@ -93,6 +104,7 @@ export function inferContext(question='',raw={}) {
     target=orgs[0];
     targetInferred=target==='OpenAI'&&/\boai\b/i.test(text)&&!/\bopenai\b/i.test(text);
   }
+  if(intent==='wealth')stage=/工资|薪水|salary|paycheck/i.test(q)?'salary':/副业|side (?:income|hustle)/i.test(q)?'sideincome':/生意|经营|business|客户|订单/i.test(q)?'business':'auto';
   if(intent==='launch'){
     if(hasFact(text,/\blaunched\b|\blive product\b|\b(?:product|app|site|website|service)\s+(?:is|has been)\s+(?:already\s+)?live\b|\b(?:have|with)\s+(?:\d+\s+)?paying users\b|已上线|上线了|(?:有|已有|获得).{0,5}付费用户/i))stage='launched';
     else if(hasFact(text,/\b(?:prototype|mvp|demo)\s+(?:is\s+)?(?:ready|working|built)\b|\b(?:have|built|finished)\s+(?:an?\s+)?(?:working\s+)?(?:prototype|mvp|demo)\b|已有原型|原型(?:做好|完成|已好)|已做出/i))stage='prototype';

@@ -2,7 +2,7 @@ import { guidanceText } from './guidance-view.js';
 import { readLines as calculateReading } from './engine.js';
 import { tr, getLanguage, localeData, localizeReading } from './i18n.js';
 const readLines = lines => localizeReading(calculateReading(lines));
-const dateLabel = iso => new Intl.DateTimeFormat(getLanguage(), {month:'short',day:'numeric',year:'numeric'}).format(new Date(iso));
+const dateLabel = iso => new Intl.DateTimeFormat(getLanguage(), {month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(iso))+' (UTC)';
 
 export function readingText(e) {
   const {topics:TOPICS,lineLenses:LINE_LENSES} = localeData();

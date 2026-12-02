@@ -1,0 +1,17 @@
+import { getLanguage,tr } from './i18n.js';
+import { HORIZON_OPTIONS } from './timeframe.js';
+const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+export function timeframeFields(context={},start='',prefix='context'){
+  const selected=context.timeframe||'auto';
+  return `<div class="timeframe-fields"><div><label for="${prefix}-timeframe">${tr('Time scope')}</label><select id="${prefix}-timeframe" name="timeframe">${Object.entries(HORIZON_OPTIONS).map(([key,text])=>`<option value="${key}" ${selected===key?'selected':''}>${esc(text[getLanguage()==='zh-CN'?1:0])}</option>`).join('')}</select></div><div id="${prefix}-deadline-field" ${selected==='custom'?'':'hidden'}><label for="${prefix}-deadline">${tr('End date')}</label><input id="${prefix}-deadline" name="deadline" type="date" min="${esc(start)}" max="9998-12-31" value="${esc(context.deadline||'')}" ${selected==='custom'?'required':'disabled'}></div></div>`;
+}
+export function outlookView(outlook){
+  const o=outlook,s=o.scope;
+  if(!s.valid)return `<div class="notice" role="alert">${esc(s.error)}</div>`;
+  return `<section class="time-outlook" aria-labelledby="outlook-heading"><div class="scope-banner"><div><span class="eyebrow">${tr('THIS READING’S TIME WINDOW')}</span><h3 id="outlook-heading">${esc(s.label)} <span>${s.start} – ${s.end} (UTC)</span></h3></div><span class="scope-origin">${tr(s.origin==='selected'?'Your choice':s.origin==='question'?'From your question':'Provisional window')}</span></div><p class="scope-note">${esc(s.note)}</p>${s.expired?`<p class="notice">${tr('This window has ended. These dates stay fixed; record what happened before starting a new assessment.')}</p>`:''}${o.goal?`<p class="scope-goal"><strong>${tr('Your concrete target:')}</strong> ${esc(o.goal)}</p>`:''}<p class="bounded-verdict"><span>${tr('Assessment within this window')}</span><strong>${esc(o.verdict)}</strong></p><div class="reason-list"><h4>${tr('Why this assessment')}</h4>${o.reasons.map(r=>`<div class="reason-row"><span class="reason-basis">${esc(r.basis)}</span><h5>${esc(r.title)}</h5><p>${esc(r.detail)}</p></div>`).join('')}</div><div class="change-condition"><h4>${tr('What would change this judgment?')}</h4><p>${esc(o.change)}</p></div>${o.symbolic?`<p class="symbolic-boundary">${esc(o.symbolic)} ${tr('A symbolic prompt does not establish facts about your environment.')}</p>`:''}<div class="review-checkpoint"><div><h4>${tr('First review:')} <time datetime="${s.review}">${s.review}</time></h4><p>${esc(o.review)}</p></div><button class="btn secondary small-btn" data-action="use-review">${tr('Use this review date')}</button></div></section>`;
+}
+export function outlookText(outlook){
+  const o=outlook,s=o.scope;
+  if(!s.valid)return [tr('THIS READING’S TIME WINDOW'),s.error].join('\n');
+  return [tr('THIS READING’S TIME WINDOW'),`${s.label}: ${s.start} – ${s.end||tr('End date needed')} (UTC)`,s.note,...(!s.valid?[s.error]:[]),...(s.expired?[tr('This window has ended. These dates stay fixed; record what happened before starting a new assessment.')]:[]),o.goal?`${tr('Your concrete target:')} ${o.goal}`:'',tr('Assessment within this window'),o.verdict,tr('Why this assessment'),...o.reasons.flatMap(r=>[`${r.basis} · ${r.title}`,r.detail]),tr('What would change this judgment?'),o.change,`${tr('First review:')} ${s.review||''}`,o.symbolic].filter(Boolean).join('\n');
+}
