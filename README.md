@@ -11,8 +11,8 @@ A free six-line oracle and private reflection journal in **English and Simplifie
 1. Enter a concrete question: your goal, current stage, and next decision. A blank question still lets you explore the cast, but cannot produce a tailored plan.
 2. Choose a time scope (one day to one year, or a custom end date), then digital coins or results from three physical coins. Automatic scope recognizes wording such as “within six months” or “未来半年”; otherwise it clearly uses a provisional three months.
 3. Cast six lines, from the bottom up.
-4. Read the assessment for that window, why it was made, what would change it, a review date, and three actionable steps. Use **Refine this answer** to correct the situation, stage, goal, conditions, or time scope without recasting.
-5. Explore how the symbols relate to your question, add the plan to your journal, and revisit the result.
+4. Read one short answer, one reason, and one next step, with the time window and review date. Use **Edit details** to change the situation, stage, goal, conditions, or period without recasting.
+5. Open **Full explanation** or **See the hexagrams** when you want more. Save the next step or add your own notes, then revisit the result.
 
 No signup, payment, API key, external AI service, or runtime dependency is needed.
 
@@ -22,9 +22,11 @@ Use the **English / 简体中文** selector in the header on desktop or mobile. 
 
 在页面顶部选择 **简体中文**，即可使用中文界面与六十四卦解读。语言偏好保存在当前设备；切换语言不会重投卦象，也不会翻译或改动你写的问题和笔记。
 
-## Question-led guidance with time scope (v1.3)
+## Short answers with time scope (v1.4)
 
-The answer comes before the hexagrams. Local bilingual rules recognize job applications, income/savings goals, product validation, relationships, decisions, and study questions. Application stage and role change the plan; an OpenAI PM interview produces different advice from a first application or waiting after a final round. Each plan has three actions, completion checks, a main trap, and an evidence-based progress check. Sources and the research date are available in the reading.
+The question is the page heading. The first card gives a plain-language answer, its reason, and one action in English or Simplified Chinese. Long explanations, source notes, and hexagrams are collapsed until requested. Saved personal notes remain accessible. Text downloads use the short answer, dates, sources, and your original notes; **Save this next step** adds one action rather than a long plan.
+
+The answer comes before the hexagrams. Local bilingual rules recognize job applications, income/savings goals, product validation, relationships, decisions, and study questions. Application stage and role change the advice; an OpenAI PM interview produces different advice from a first application or waiting after a final round. The expandable explanation retains the three-step plan, completion checks, sources, and research date.
 
 Every assessment has a visible start/end date anchored to the original cast's UTC date. Reopening an old reading does not roll the window forward. Reasons distinguish your stated conditions, arithmetic, and missing information. The app does not invent an unfavorable environment or predict an event date. A review date can be added to the journal in one click.
 
@@ -135,6 +137,7 @@ dist/
   outlook.js          Conditional assessments, reasons, and savings arithmetic
   outlook-view.js     Time scope controls, assessment panel, and text export
   wealth-guidance.js  Income/savings questions and practical next steps
+  brief.js            Plain-language answer, reason, and one next step
   hex-lenses.js       64 original bilingual symbolic lenses
   storage.js          Validation, backups, merge, storage persistence
   sw.js               Offline app-shell caching

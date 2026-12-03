@@ -75,3 +75,13 @@ Recognition remains bounded local rules, not general language-model understandin
 - Browser: inspected the Chinese assessment on a 390 × 844 viewport; document width remained 390 px, with readable stacked reasons and controls. The viewport was reset after testing.
 
 Recognition still uses explicit local rules. No paid service, live model, investment-return assumption, or full traditional calendrical event-timing system was added. Manual condition selectors correct unsupported wording. The projection assumes the entered monthly amount remains available; it does not model within-month cash flow, taxes, inflation, or currency conversion.
+
+## Plain-language reading release (v1.4.0)
+
+- All 59 automated tests pass. New cases cover the short wealth answer, missing versus supplied amounts, savings shortfalls, negative surplus, same-day scope, received versus hypothetical offers, interview-specific next steps, no-contact boundaries, specialist topics, and compact exports that retain original personal text.
+- Browser: entered `最近可以发财吗`, manually cast `[8,8,6,7,6,8]`, and checked the fresh Chinese reading at 390 × 844. The question, short answer, reason, and next step are visible together; full explanation, hexagrams, and empty journal are closed. Document width is 390 px.
+- Browser: used **Change**, selected six months, and entered synthetic target 12,000 / current 0 / monthly 1,000. Switched to English before applying. The short result shows a 6,000 gap and 2,000 required monthly savings.
+- Browser: added the review date, saved the suggested next step, added a mixed-language note with literal `<keep>` text, saved, refreshed, and switched back to Chinese. The original note, English chosen action, dates, and amounts were retained; the journal opens when it contains personal text.
+- Browser: expanded the optional explanation and hexagrams; the fixed dates, original 16 / 31 figures, and sources remain available, with no horizontal overflow or application console errors/warnings. Temporary viewport override was reset.
+
+The wording is shorter, but the app still uses curated local rules. No new account, paid service, or runtime AI integration was added. Previous browser/device verification limits still apply.

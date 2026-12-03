@@ -22,6 +22,8 @@ The first review falls within the window: halfway through a window of up to seve
 
 ## Sources and how they are used
 
+The v1.4 reading opens with a short answer, reason, and one next step. The time window, fixed dates, and initial review date stay visible. The existing reasoning, source notes, full action plan, and symbols are available in closed disclosures. Short answers reuse the normalized context and savings calculation, preserve no-contact and specialist boundaries, and leave unknown facts unknown. Partial savings inputs identify only the missing fields. Downloads use the short version and preserve the visitor's original question, notes, action, and outcome. Saving the suggested action writes only the next step and its dates; replacing an existing personal action still requires confirmation.
+
 - [OpenAI interview guide](https://openai.com/interview-guide/): official process overview, role-dependent assessments, reasoning and communication, and interview-specific tool rules. Used only for OpenAI-specific source notes; exact timelines, open vacancies, pay, and hiring probabilities are not inferred or hardcoded. Example work artifacts, three-item checklists, and practice schedules are our editorial suggestions, not OpenAI requirements.
 - [Y Combinator: user interview recap](https://www.ycombinator.com/blog/startup-school-week-1-recap-kevin-hale-and-eric-migicovsky/): learn about users’ actual experiences and workarounds instead of seeking hypothetical approval.
 - [Y Combinator: planning an MVP](https://www.ycombinator.com/library/6f-how-to-plan-an-mvp): use a small functional version to learn from real usage. Our sample sizes and seven-day plan are small test suggestions, not proof of product-market fit or universal success thresholds.

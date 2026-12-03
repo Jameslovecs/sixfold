@@ -175,5 +175,21 @@ export const ZH_MESSAGES = {
 "Already set aside for this goal":"已为这个目标存下的金额",
 "Available each month after expenses":"扣除支出后每月可用于目标的结余",
 "Choose the period you want this answer to cover. Saved readings keep their original dates.":"选择你要看的时间范围。保存后的解读会保留原起止日期。",
-"Review date added. Save the reading to keep it.":"复盘日期已填入；保存解读即可保留。"
+"Review date added. Save the reading to keep it.":"复盘日期已填入；保存解读即可保留。",
+"For now":"暂定",
+"Change":"修改",
+"Why":"原因",
+"Do this next":"下一步",
+"Review on":"复盘日期",
+"Add to journal":"记下日期",
+"For reflection. No outcome is guaranteed.":"供参考，不保证结果。",
+"This period has ended. Keep the dates and record what happened.":"这段时间已经结束，可以记录实际结果了。",
+"Edit details":"补充情况",
+"No need to cast again.":"不用重新起卦。",
+"These details stay on this device.":"这些信息只保存在你的设备上。",
+"Full explanation":"看详细解释",
+"Your reading":"这次解读",
+"Save this next step":"记下这个行动",
+"See the hexagrams":"看卦象",
+"My notes":"写日记"
 };
