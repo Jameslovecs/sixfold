@@ -8,10 +8,10 @@ A free six-line oracle and private reflection journal in **English and Simplifie
 
 ## Use it now
 
-1. Enter a concrete question: your goal, current stage, and next decision. A blank question still lets you explore the cast, but cannot produce a tailored plan.
+1. Write what you want to ask, or hold the question in mind. No personal profile or supplementary facts are required.
 2. Choose a time scope (one day to one year, or a custom end date), then digital coins or results from three physical coins. Automatic scope recognizes wording such as “within six months” or “未来半年”; otherwise it clearly uses a provisional three months.
 3. Cast six lines, from the bottom up.
-4. Read one short answer, one reason, and one next step, with the time window and review date. Use **Edit details** to change the situation, stage, goal, conditions, or period without recasting.
+4. Read one short symbolic answer, its basis in the cast, and one suggestion, with the time window and review date. Use **Edit question or period** to change those two things without recasting.
 5. Open **Full explanation** or **See the hexagrams** when you want more. Save the next step or add your own notes, then revisit the result.
 
 No signup, payment, API key, external AI service, or runtime dependency is needed.
@@ -22,17 +22,17 @@ Use the **English / 简体中文** selector in the header on desktop or mobile. 
 
 在页面顶部选择 **简体中文**，即可使用中文界面与六十四卦解读。语言偏好保存在当前设备；切换语言不会重投卦象，也不会翻译或改动你写的问题和笔记。
 
-## Short answers with time scope (v1.4)
+## Cast-based answers with time scope (v1.5)
 
 The question is the page heading. The first card gives a plain-language answer, its reason, and one action in English or Simplified Chinese. Long explanations, source notes, and hexagrams are collapsed until requested. Saved personal notes remain accessible. Text downloads use the short answer, dates, sources, and your original notes; **Save this next step** adds one action rather than a long plan.
 
-The answer comes before the hexagrams. Local bilingual rules recognize job applications, income/savings goals, product validation, relationships, decisions, and study questions. Application stage and role change the advice; an OpenAI PM interview produces different advice from a first application or waiting after a final round. The expandable explanation retains the three-step plan, completion checks, sources, and research date.
+The answer is derived from the primary hexagram, moving positions, and relating hexagram. Local bilingual rules identify the question's subject—work, money, relationships, projects, study, or a decision—so the symbolic wording addresses that subject. Unknown or blank questions still receive a complete symbolic reading. No result asks for income, job stage, targets, or other missing details.
 
-Every assessment has a visible start/end date anchored to the original cast's UTC date. Reopening an old reading does not roll the window forward. Reasons distinguish your stated conditions, arithmetic, and missing information. The app does not invent an unfavorable environment or predict an event date. A review date can be added to the journal in one click.
+Every reading has a visible start/end date anchored to the original cast's UTC date. Reopening an old reading does not roll the window forward. This is the period the visitor is asking about, not an event date calculated by divination. A review date can be added to the journal in one click.
 
-For a savings goal, optionally enter the target, amount already set aside, and monthly surplus after expenses, all in the same currency. Example: 12,000 target, 0 saved, and 1,000 per month over six months gives a 6,000 gap and a required pace of 2,000 per month. This is a conditional budget calculation with no assumed investment returns or windfalls. Changing the period recalculates it. Inputs stay in your browser.
+For example, an unchanging Decrease (41) money reading favors reducing burdens and preserving what matters. Increase (42) describes an opening for growth without promising a windfall. Enthusiasm (16), changing at lines 3 and 5 to Influence (31), combines movement with hesitation/constraint and a later emphasis on mutual response. The expanded explanation names the primary hexagram, every moving position, and the relating hexagram.
 
-This is an inspectable, curated guidance system, **not live AI or live per-question web research**. Recognition is deliberately limited and can be corrected in the form. Unknown questions ask for concrete context. The selected topic is not treated as evidence of intent. The 64 bilingual symbolic lenses add editorial applications to the practical plan; they do not determine hiring odds, other people’s feelings, or future dates.
+This is an inspectable, curated symbolic system, **not live AI or live per-question web research**. The 64 bilingual profiles and their six editorial themes are original content. Generic moving-position notes are explicitly labeled modern symbolic interpretations; the reviewed paraphrases for Enthusiasm's third and fifth lines are labeled separately. Uncertain casts can describe an unclear situation without claiming that personal information is missing. The app does not invent facts about the visitor's circumstances or another person's feelings.
 
 See [the research and editorial method](docs/INTERPRETATION.md) for source notes, examples, and limitations.
 
@@ -102,8 +102,8 @@ Sixfold is an approachable **six-line I Ching product inspired by Liu Yao**, not
 - The first toss is the bottom line.
 - Only changing lines flip. A cast with no changing lines has no separate relating hexagram.
 - The nuclear hexagram uses line positions 2–3–4 / 3–4–5.
-- Reflections are original, deterministic editorial content. They are neither live AI predictions nor translations of classical judgments or line texts.
-- Changing-line prompts are about **position**, not individual classical hexagram line texts.
+- Reflections are original, deterministic editorial content, with reviewed classical paraphrases identified explicitly. They are not live AI predictions.
+- Most moving-line notes are about **position**, not individual classical line texts. The few reviewed paraphrases are labeled distinctly. All moving positions are read together; no single dominant line is selected.
 
 References: [King Wen lookup table](https://en.wikipedia.org/wiki/Hexagram_(I_Ching)#Lookup_table), [Chinese Text Project](https://ctext.org/book-of-changes), and [Hilary Barrett’s coin-casting guide](https://people.willamette.edu/~rloftus/Asia%20201/AS%20201%203CoinCasting.pdf) (which uses the alternative heads/tails convention).
 
@@ -111,7 +111,7 @@ References: [King Wen lookup table](https://en.wikipedia.org/wiki/Hexagram_(I_Ch
 
 ## Data and privacy
 
-Saved journal entries use `localStorage['sixfold.journal.v1']`; the current draft uses `sessionStorage['sixfold.draft.v1']`. The language preference is stored separately in `localStorage['sixfold.language.v1']`, with English as the default. If preference storage is blocked, switching still works for the current visit. Language changes do not alter the journal schema or translate user input. JSON backups remain compatible across languages. Optional `context` fields store refinement choices in the existing v1 format; older entries without them remain valid. Questions and saved notes are never rewritten automatically. No reading content is sent to an application server. The hosting provider can still process ordinary web-request metadata. Local data is **not encrypted** and is accessible to anyone using that browser profile. Clearing browser data or using another browser may lose access; export backups regularly.
+Saved journal entries use `localStorage['sixfold.journal.v1']`; the current draft uses `sessionStorage['sixfold.draft.v1']`. The language preference is stored separately in `localStorage['sixfold.language.v1']`, with English as the default. If preference storage is blocked, switching still works for the current visit. Language changes do not alter the journal schema or translate user input. JSON backups remain compatible across languages. Optional `context` fields retain the selected period; legacy profile and savings fields are preserved for backup compatibility but are no longer collected or used to generate readings. Generated interpretations follow the current release; original questions, notes, and chosen actions are not rewritten automatically. No reading content is sent to an application server. The hosting provider can still process ordinary web-request metadata. Local data is **not encrypted** and is accessible to anyone using that browser profile. Clearing browser data or using another browser may lose access; export backups regularly.
 
 Imports are capped at 10 MB and 1,000 entries, validated before writing, and merged by identifier. Existing local entries win conflicts. Corrupt saved data is not silently overwritten; the privacy screen offers raw recovery download and an explicit reset. Share links carry only line values. Exported files include private questions and notes.
 
@@ -130,15 +130,12 @@ dist/
   messages-zh.js      Chinese UI message catalog, keyed by English source text
   i18n.js             Language preference, explicit translations, localized views
   reading-export.js   Localized plain-text export; user content stays verbatim
-  context.js          Bilingual scenario recognition and validated context
-  guidance.js         Stage/role-specific practical plans and source notes
-  guidance-view.js    Refinement form, reading panels, and plan export
+  context.js          Bilingual subject recognition and legacy context validation
+  cast-profiles.js    64 bilingual symbolic profiles and moving-position notes
+  guidance.js         Primary/moving/relating interpretation and source notes
+  guidance-view.js    Short reading, question/period editor, and text export
   timeframe.js        Fixed calendar windows and bounded bilingual recognition
-  outlook.js          Conditional assessments, reasons, and savings arithmetic
-  outlook-view.js     Time scope controls, assessment panel, and text export
-  wealth-guidance.js  Income/savings questions and practical next steps
-  brief.js            Plain-language answer, reason, and one next step
-  hex-lenses.js       64 original bilingual symbolic lenses
+  timeframe-view.js   Time scope controls
   storage.js          Validation, backups, merge, storage persistence
   sw.js               Offline app-shell caching
   assets/             Local fonts, licenses, icons, social image

@@ -1,0 +1,98 @@
+// Original, modern symbolic summaries in King Wen order. These are not
+// probabilities, classical line translations, or a Na Jia timing calculation.
+const rows=[
+ ['go','主动开端，但力量要用得有分寸','Creative force favors a beginning, with restraint in how it is used'],
+ ['connect','以柔承接，借配合而成事','Receptivity favors support and cooperation'],
+ ['unclear','初起有阻，局面还在成形','Early difficulty marks a situation still taking shape'],
+ ['unclear','雾气未散，宜缓行而不强断','Uncertainty calls for patience rather than a forced conclusion'],
+ ['wait','时机未到，蓄势比催促更合宜','Waiting favors keeping strength in reserve'],
+ ['repair','争执牵住进展，宜先解结','Conflict calls for resolving a knot before pushing ahead'],
+ ['connect','力量要聚拢，行动须有次序','Shared strength needs order and coordination'],
+ ['connect','相互靠拢，重在可靠的联结','Joining favors dependable bonds'],
+ ['grow','小有积蓄，宜渐进而不求骤成','Small accumulation favors gradual progress'],
+ ['wait','步子要稳，越接近边界越需谨慎','Careful treading favors measured steps near a boundary'],
+ ['go','上下相通，有顺势推进之象','Open exchange suggests room for progress'],
+ ['wait','上下不通，宜先保存力量','Blocked exchange favors conserving strength'],
+ ['connect','同心聚力，转机在共同方向','Fellowship gathers strength around a shared purpose'],
+ ['go','资源聚集，重在善用而非贪多','Abundance favors using resources well rather than grasping for more'],
+ ['grow','收住锋芒，稳稳积累更长久','Modesty favors steady, durable progress'],
+ ['grow','有发动之意，但热情仍需收稳','Enthusiasm begins movement but needs a steady rhythm'],
+ ['connect','顺势回应，宜随合适的节奏而动','Following favors a responsive, fitting rhythm'],
+ ['repair','旧处有积弊，宜先修整再推进','Decay calls for repairing what has been neglected'],
+ ['go','机会渐近，宜有分寸地主动','Approach suggests an opening for considerate action'],
+ ['unclear','宜先静观，眼下不急着定局','Contemplation favors observation while the picture remains unsettled'],
+ ['repair','有物横在中间，宜解开关键阻碍','Biting through brings a central obstruction into focus'],
+ ['unclear','表面有光彩，仍需留意内里的分量','Grace highlights the difference between appearance and substance'],
+ ['wait','外层有剥落之象，先护住根基','Stripping away favors protecting the foundation'],
+ ['grow','一线生机回转，宜给它慢慢长成','Return suggests a small renewal that needs time to grow'],
+ ['unclear','不宜妄求，顺其自然胜过强推','Innocence favors unforced action rather than grasping at an outcome'],
+ ['grow','先蓄养力量，再承担更大的事','Stored strength favors preparation before a larger undertaking'],
+ ['grow','重在养护，减少无益的消耗','Nourishment favors sustaining what matters'],
+ ['wait','承载偏重，宜先减轻负担','Great weight calls for easing an excessive load'],
+ ['unclear','重险相叠，宜稳住脚下再前行','Repeated deep water suggests uncertainty and careful passage'],
+ ['unclear','明与依附并存，宜照清再动','Clarity depends on a steady source of light'],
+ ['connect','重在相互感应，转机来自回应','Influence centers on receptivity and mutual response'],
+ ['grow','重在持久，不宜忽进忽退','Duration favors continuity rather than alternating rush and retreat'],
+ ['wait','退一步保存余地，比硬争更合宜','Retreat preserves room to act later'],
+ ['grow','力量虽足，仍以克制为贵','Great strength calls for proportion and restraint'],
+ ['go','光渐上升，有被看见与推进之象','Progress brings an opening into the light'],
+ ['wait','光暂受掩，宜护住内在而少争锋','Light under cover favors protecting clarity without unnecessary exposure'],
+ ['repair','先理顺近处的关系与秩序','The household calls for care in close relationships and daily order'],
+ ['unclear','方向有分歧，先找能相合的小处','Opposition suggests finding a small point of agreement'],
+ ['wait','前路有阻，宜迂回而不硬闯','Obstruction favors a different route rather than force'],
+ ['repair','绳结有松动之象，宜放下旧牵绊','Release suggests loosening an old knot'],
+ ['wait','减去多余负担，才能守住重要的部分','Decrease preserves what matters by reducing excess'],
+ ['go','有增益之象，宜有所助益而不过度索取','Increase favors constructive benefit without excessive demands'],
+ ['go','该断则断，但不以刚猛压人','Resolution favors a clear decision without hostility'],
+ ['unclear','突来的相遇带来变化，不宜立刻深陷','An unexpected encounter brings an influence to approach carefully'],
+ ['connect','人心聚合，宜围绕共同目标用力','Gathering favors effort around a shared purpose'],
+ ['grow','向上有阶，宜一步步积累','Upward growth favors one established step at a time'],
+ ['wait','处境有受限之象，宜守住仍能维持的部分','Constraint favors sustaining what remains within reach'],
+ ['repair','长久的供养须维护，先疏通再取用','The well favors restoring access to a dependable resource'],
+ ['unclear','有变革之意，转折尚需时机','Renewal points toward change whose timing is still unsettled'],
+ ['grow','旧材可成新用，重在慢慢转化','The vessel favors turning existing substance into something useful'],
+ ['unclear','动静忽起，宜先定心而不仓促跟随','Thunder favors steadiness after a sudden disturbance'],
+ ['wait','到合适处停下，才能收住纷乱','Stillness favors a fitting pause'],
+ ['grow','循序渐进，站稳一步再走下一步','Gradual development favors secure stages'],
+ ['unclear','位置未必相称，不宜急着求圆满','An unequal arrangement calls for restraint in seeking completion'],
+ ['go','势头较盛，宜抓住重点而不过满','Fullness favors using a strong moment without excess'],
+ ['unclear','身在过渡之中，宜轻装而少作长久之计','The traveler favors light commitments during a transition'],
+ ['grow','柔和渐入，小而持续胜过一次猛推','Gentle penetration works through small, consistent movements'],
+ ['connect','交流生悦，宜坦诚而不一味迎合','Open exchange favors honest connection'],
+ ['repair','隔阂有消散之意，宜解开凝滞','Dispersion favors loosening separation and stagnation'],
+ ['grow','立好分寸，节制才有长久余地','Limitation favors a workable measure that can last'],
+ ['connect','内外相应，重在诚意与守信','Inner truth favors sincerity between intention and action'],
+ ['unclear','宜小不宜大，细处比声势更要紧','Small steps and attention to detail outweigh grand gestures'],
+ ['repair','已成仍需照管，不宜因顺遂而松懈','After completion calls for care in maintaining what has come together'],
+ ['unclear','事情尚在过渡，最后一步仍未落定','Before completion marks a crossing that is not yet settled']
+];
+export const CAST_PROFILES=rows.map(([tone,zh,en],i)=>({number:i+1,tone,zh,en}));
+
+// The question chooses a subject; the cast chooses the tone. No private facts
+// or previous budgeting/stage fields are needed to obtain a reading.
+export const SUBJECTS={
+ wealth:{label:['Money','财运'],go:['The cast favors steady financial progress.','财运有增益之象，宜稳步求财。'],grow:['The cast favors gradual accumulation over a sudden windfall.','财运偏向慢慢积累，不宜急着求大财。'],wait:['The cast favors preserving what you have before seeking more.','财运偏守，宜先守住，再谈增加。'],unclear:['The financial outlook is unsettled; avoid rushing for a quick gain.','财运尚不明朗，不宜急着求快钱。'],repair:['The cast favors reducing drains before seeking growth.','财运宜先堵漏，再谈增收。'],connect:['The cast places financial opportunity in cooperation and exchange.','财运偏重合作，转机在人和。']},
+ job:{label:['Work','事业'],go:['The cast favors taking initiative in your work prospects.','事业有推进之象，宜主动争取。'],grow:['The cast points to gradual progress in your work prospects.','事业偏向渐进，机会宜一步步争取。'],wait:['The cast shows a pause in work matters; steadiness suits it.','事业阻力之象偏多，本期宜稳住。'],unclear:['The work outcome remains unsettled in this cast.','事业结果尚不明朗，先稳住节奏。'],repair:['The cast favors clearing an old obstacle before advancing.','事业宜先解开旧结，再往前走。'],connect:['The cast favors conversation and connections in work matters.','事业转机偏在沟通与引荐。']},
+ relationship:{label:['Relationships','关系'],go:['The cast favors a gentle step toward connection.','关系有向前的空间，宜温和主动。'],grow:['The cast favors a relationship developing gradually.','关系偏慢热，循序渐进更合卦意。'],wait:['The cast favors giving the relationship some space.','关系偏停滞，宜先留出空间。'],unclear:['The direction of this relationship remains unsettled.','关系走向尚不明朗，不宜急着定论。'],repair:['The cast favors easing an old tension before moving closer.','关系宜先解开旧结，再考虑靠近。'],connect:['The cast centers on mutual response, rather than one-sided pursuit.','关系重在相互回应，不宜单方面用力。']},
+ launch:{label:['Projects','项目'],go:['The cast favors a measured step forward with the project.','项目有推进之象，可以小步向前。'],grow:['The cast favors building the project one stage at a time.','项目宜一步步积累，不急着铺开。'],wait:['The cast favors holding the project steady for now.','项目宜暂缓扩张，先稳住已有部分。'],unclear:['The project’s direction is still unsettled in this cast.','项目走向尚不明朗，不宜一把押上。'],repair:['The cast favors repairing the project before expanding it.','项目宜先修补，再考虑扩大。'],connect:['The cast favors cooperation around the project.','项目的转机偏在合作与配合。']},
+ study:{label:['Learning','学习'],go:['The cast favors an active push in learning.','学习有突破之象，宜主动推进。'],grow:['The cast favors steady learning rather than a sudden rush.','学习重在日积月累，不宜忽紧忽松。'],wait:['The cast favors a pause to consolidate learning.','学习宜先巩固，不急着追赶进度。'],unclear:['The learning outcome remains unsettled; keep the effort focused.','学习结果尚不明朗，先把力气用在一处。'],repair:['The cast favors returning to a recurring difficulty.','学习宜先补反复卡住的地方。'],connect:['The cast favors learning through exchange.','学习宜交流互学，少独自硬撑。']},
+ choice:{label:['Decisions','取舍'],go:['The cast leans toward a measured step forward.','取舍偏向主动，但宜小步推进。'],grow:['The cast favors a choice that can grow gradually.','取舍偏向稳步积累，不急于一次定终局。'],wait:['The cast favors leaving room rather than rushing a commitment.','取舍宜先留余地，不急着作大承诺。'],unclear:['The choice remains unsettled; a slower pace fits this cast.','取舍尚不明朗，缓一缓更合卦意。'],repair:['The cast favors adjusting the current arrangement first.','取舍宜先修整现状，再作下一步决定。'],connect:['The cast favors a path with room for cooperation.','取舍偏向能彼此配合、留有回旋的一方。']},
+ general:{label:['This matter','这件事'],go:['The cast favors a deliberate step forward.','这件事有推进之象，宜主动而有分寸。'],grow:['The cast favors slow, steady growth.','这件事宜慢慢积累，不急于求成。'],wait:['The cast favors holding steady before moving.','这件事宜先守后动，留住余地。'],unclear:['The situation is still unsettled.','局势尚不明朗，宜稳住再动。'],repair:['The cast favors clearing an old knot first.','这件事宜先解旧结，再开新局。'],connect:['The cast favors progress through mutual response.','这件事的转机偏在相互回应。']},
+ sensitive:{label:['Symbolic theme','卦象主题'],go:['The symbolic theme is movement with restraint.','卦意偏向有分寸地行动。'],grow:['The symbolic theme is patient growth.','卦意偏向耐心蓄养。'],wait:['The symbolic theme is caution and preserving room.','卦意偏向谨慎与留有余地。'],unclear:['The symbolic picture is still unsettled.','卦象尚不明朗，宜安定心绪。'],repair:['The symbolic theme is tending to what has been neglected.','卦意偏向修整与照料。'],connect:['The symbolic theme is support and cooperation.','卦意偏向支持与配合。']}
+};
+export const NEXT={
+ go:['Take one measured step; leave room to adjust.','顺着卦意小步行动，留一点调整余地。'],
+ grow:['Keep a steady rhythm; let small gains settle.','守住节奏，让小进展慢慢站稳。'],
+ wait:['Ease the push and protect what is already in place.','先收住急于推进的劲头，护住已有的部分。'],
+ unclear:['Keep commitments small while the pattern settles.','先做小事，少作大承诺，等走势更清楚。'],
+ repair:['Untie one old knot before adding a new burden.','先解开一个旧结，暂不增加新的负担。'],
+ connect:['Leave room for a willing response; do not force agreement.','给彼此回应的空间，不急着催出一致答案。']
+};
+export const MOVING_POSITIONS=[
+ ['A change at the beginning favors a small, unhurried first step.','初爻在起步处，宜小步试探，不急着定全局。'],
+ ['A change near the foundation favors steadying what supports the matter.','二爻贴近根基，宜先稳住支撑这件事的部分。'],
+ ['A change at the threshold favors restraint between advancing and pausing.','三爻处在进退之间，提醒用力不要过猛。'],
+ ['A change toward the outside favors attention to exchange and coordination.','四爻由内转外，重在与外界配合。'],
+ ['A change near the center of responsibility favors clear priorities and proportion.','五爻关系到主导与取舍，宜抓住重点、守住分寸。'],
+ ['A change at the top favors a fitting ending rather than extending the old momentum.','上爻在一段末尾，提醒收住过度，不恋旧势。']
+];

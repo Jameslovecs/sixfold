@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveTimeframe,addMonths,validDay } from '../dist/timeframe.js';
-import { knownConditions,savingsProjection } from '../dist/outlook.js';
 import { interpretQuestion } from '../dist/guidance.js';
 import { guidanceText,guidanceView } from '../dist/guidance-view.js';
 import { cleanEntry,backupJSON,mergeBackup } from '../dist/storage.js';
@@ -37,36 +36,16 @@ test('custom deadlines must be real dates at or after the cast; near-term review
   const custom=resolveTimeframe({...entry,context:{timeframe:'custom',deadline:'2026-12-09'}});assert.equal(custom.valid,true);assert.ok(custom.review>=custom.start&&custom.review<=custom.end);
   const short=resolveTimeframe({...entry,question:'My interview is tomorrow.'});assert.equal(short.end,'2026-12-03');assert.ok(short.review<=short.end);
 });
-test('unknown wealth facts remain unknown; an environment is not invented by a hexagram',()=>{
-  const g=interpretQuestion(entry,reading,'zh-CN');assert.equal(g.context.intent,'wealth');assert.equal(g.outlook.status,'unknown');assert.match(g.outlook.verdict,/信息不足/);
-  assert.equal(knownConditions(entry).environment,'auto');assert.equal(g.outlook.reasons[0].basis,'尚未提供');
-  const neutral=knownConditions({...entry,question:'环境不差，但暂时没有新客户；如果行业下行怎么办？'});assert.equal(neutral.environment,'auto');
-  const conditional=knownConditions({...entry,question:'如果环境不好，没有其他收入渠道，我能怎么办？'});assert.equal(conditional.environment,'auto');assert.equal(conditional.progress,'auto');
-});
-test('stated obstacles have visible provenance and measurable conditions for revision',()=>{
-  const g=interpretQuestion({...entry,question:'未来半年能发财吗？行业下行，我只有固定工资，没有其他收入渠道。'},reading,'zh-CN');
-  assert.equal(g.outlook.status,'blocked');assert.ok(g.outlook.reasons.some(r=>r.detail.includes('行业下行')));assert.ok(g.outlook.reasons.some(r=>r.detail.includes('只有固定工资')));assert.match(g.outlook.change,/限制缓解/);
-  const edited=interpretQuestion({...entry,context:{environment:'supportive',progress:'working'}},reading,'zh-CN');assert.equal(edited.outlook.status,'progress');
-});
-test('savings gap uses entered amounts, changes with the scope, and never assumes investment gains',()=>{
-  const context={timeframe:'m6',goalAmount:'12000',currentSaved:'0',monthlyAvailable:'1000'};
-  const g=interpretQuestion({...entry,context},reading,'zh-CN');
-  assert.equal(g.outlook.money.required,2000);assert.equal(g.outlook.money.projected,6000);assert.equal(g.outlook.money.gap,6000);assert.match(g.outlook.verdict,/6,000/);
-  assert.ok(g.outlook.reasons.some(r=>r.title.includes('不假定意外收入')));
-  const year=interpretQuestion({...entry,context:{...context,timeframe:'y1'}},reading,'zh-CN');assert.equal(year.outlook.money.covered,true);assert.equal(year.outlook.money.gap,0);
-  assert.equal(savingsProjection({...entry,context:{...context,monthlyAvailable:''}},g.outlook.scope),null);
-});
 test('income controls and fixed dates persist through backups without rewriting notes',()=>{
   const context={timeframe:'m6',environment:'constrained',progress:'none',goal:'存下12,000',conditions:'行业下行',goalAmount:'12000',currentSaved:'0',monthlyAvailable:'1000'};
   const e=cleanEntry({...entry,context}),restored=mergeBackup([],backupJSON([e]))[0];
   assert.deepEqual(restored,e);assert.equal(restored.notes,entry.notes);assert.deepEqual(resolveTimeframe(restored),resolveTimeframe(e));
   assert.equal(cleanEntry({...entry,context:{timeframe:'__proto__',goalAmount:'Infinity',conditions:'x'.repeat(900)}}).context.goalAmount,'');
 });
-test('exports include the selected window, reasons, review date and escaped user conditions',()=>{
+test('scope and cast reasons export together without reviving legacy context fields',()=>{
   setLanguage('zh-CN',{setItem(){}});
-  const e={...entry,context:{timeframe:'m3',goal:'<img src=x onerror=alert(1)>',conditions:'<script>bad</script>',environment:'constrained',progress:'none'}};
-  const text=guidanceText(e,reading);assert.match(text,/2026-12-02 – 2027-03-02/);assert.match(text,/为什么这样判断/);assert.match(text,/首次复盘/);assert.doesNotMatch(text,/2027-06-02/);
-  const html=guidanceView(e,reading);assert.doesNotMatch(html,/<script>|<img/);assert.match(html,/&lt;img/);
+  const e={...entry,context:{timeframe:'m3',goal:'A legacy goal',conditions:'行业下行'}};
+  const text=guidanceText(e,reading);assert.match(text,/2026-12-02 – 2027-03-02/);assert.match(text,/卦象依据/);assert.match(text,/首次复盘/);assert.doesNotMatch(text,/A legacy goal|行业下行|2027-06-02/);
   setLanguage('en',{setItem(){}});
 });
 test('case, tonight, future wording and resolved conditions do not distort the window or reasons',()=>{
@@ -77,20 +56,6 @@ test('case, tonight, future wording and resolved conditions do not distort the w
   for(const question of ['tonight','今晚'])assert.equal(resolveTimeframe({...entry,question}).end,'2026-12-02');
   assert.equal(resolveTimeframe({...entry,question:'I will save for six months.'}).months,6);
   assert.equal(resolveTimeframe({...entry,question:'我已经工作六个月了，未来一个月能加薪吗？'}).end,'2027-01-02');
-  for(const question of ['如果我们行业下行，能发财吗？','There is not a hiring freeze.','Our industry downturn ended last year.'])assert.equal(knownConditions({...entry,question}).environment,'auto');
-  assert.equal(knownConditions({...entry,question:'I no longer have only a fixed salary.'}).progress,'auto');
-  const fixed=knownConditions({...entry,question:'我只有固定工资。'});assert.equal(fixed.progress,'auto');assert.equal(fixed.singleIncome,'只有固定工资');
-});
-test('a currently met amount does not hide a projected shortfall, and invalid exports do not assert a scoped result',()=>{
-  const e={...entry,context:{timeframe:'m6',goalAmount:'12000',currentSaved:'12000',monthlyAvailable:'-1000'}};
-  const g=interpretQuestion(e,reading,'en');assert.equal(g.outlook.status,'gap');assert.equal(g.outlook.money.gap,6000);assert.doesNotMatch(g.outlook.verdict,/already meet/);
-  const invalid=guidanceText({...e,context:{...e.context,timeframe:'custom',deadline:''}},reading);assert.match(invalid,/Choose a real end date/);assert.doesNotMatch(invalid,/At the stated pace/);
-});
-test('received offers and existing salary remain distinct from unverified future milestones',()=>{
-  const offer=interpretQuestion({...entry,question:'I received an offer from OpenAI. What next within one month?'},reading,'en');
-  assert.equal(offer.context.stage,'offer');assert.equal(offer.outlook.status,'decision');assert.match(offer.outlook.verdict,/already reported as received/);assert.match(offer.outlook.verdict,/actual reply deadline/);
-  const salary=interpretQuestion({...entry,question:'未来半年能发财吗？行业下行，我只有固定工资，没有其他收入渠道。'},reading,'zh-CN');
-  assert.match(salary.outlook.verdict,/验证增收路径/);assert.ok(salary.outlook.reasons.some(r=>r.detail.includes('现有收入仍可能支持储蓄目标')));
 });
 test('export date and scope keep the same UTC cast day even around local midnight',()=>{
   setLanguage('en',{setItem(){}});

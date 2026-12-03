@@ -85,3 +85,16 @@ Recognition still uses explicit local rules. No paid service, live model, invest
 - Browser: expanded the optional explanation and hexagrams; the fixed dates, original 16 / 31 figures, and sources remain available, with no horizontal overflow or application console errors/warnings. Temporary viewport override was reset.
 
 The wording is shorter, but the app still uses curated local rules. No new account, paid service, or runtime AI integration was added. Previous browser/device verification limits still apply.
+
+## Cast-based interpretation release (v1.5.0)
+
+- All 51 automated tests pass, including interpretation of all 4,096 possible casts. The suite checks actual moving positions and relating identities, all 64 bilingual profiles, and eight subject types in both languages without requests for missing personal information.
+- Fixtures verify 16 → 31 at moving positions 3 and 5, the distinction between Decrease (41) and Increase (42), all six modern position notes, changing conclusions, no-contact boundaries, and sensitive-topic limits.
+- Legacy income, goal, role, and environment fields do not alter a generated reading; backup validation still preserves them. HTML escaping, compact exports, fixed dates, invalid/custom deadlines, and original journal text remain covered.
+- Browser: opened the existing saved wealth fixture with old budget inputs. It now shows a short cast-based answer, the 16 → 31 reason, and a symbolic suggestion; no supplementary personal fields remain.
+- Browser: expanded the explanation and verified the third/fifth lines are clearly labeled reviewed paraphrases, with primary and relating source links and method details.
+- Browser: changed the question to `How to get offer from OAI?`, chose a custom 2027-05-03 end date, and switched Chinese → English before applying. Both in-progress values survived. After applying and refreshing, the new question, period, and work-related wording persisted with the original cast.
+- Browser: original mixed-language note containing literal `<keep>`, the previous chosen action, and review date were retained verbatim. Generated answers changed without silently replacing personal text.
+- Browser: switched back to Chinese and inspected the result at 390 × 844. The short answer, cast reason, suggestion, and dates are readable; document width stayed 390 px. No application console warnings or errors were observed. Temporary viewport override was reset.
+
+No paid services or runtime AI were added. Generic moving-position notes remain editorial, with the few reviewed classical paraphrases labeled separately. The time window is selected or inferred from question wording, not calculated as a traditional event date. Prior physical-device and offline verification limits still apply.

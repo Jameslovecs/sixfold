@@ -1,46 +1,56 @@
-# Question-led interpretation
+# Cast-based symbolic interpretation
 
-Research reviewed: **2026-12-02**. This release uses curated local content. It does not fetch the web or call an AI model for each question. No payment, API key, or additional data transmission is required.
+Research reviewed: **2026-12-03**. Version **1.5.0** uses original bilingual content stored in the app. It does not fetch the web or call an AI model for each question. No payment, API key, or additional personal information is required.
 
-## What changed
+## Reading method
 
-Previously, a question such as “How to get offer from OAI?” displayed the same generic hexagram reflection as any other question. The input is now used to recognize a supported situation. The user can correct this guess and supply a target, stage, role, and constraint. The answer leads with the practical decision, three actions with observable completion criteria, a relevant pitfall, and a progress checkpoint. The traditional symbols are presented separately as an editorial lens on those actions.
+The first card contains a short answer, a reason drawn from the cast, and one symbolic suggestion. The question helps select the subject vocabulary: money, work, relationships, a project, study, a choice, or a general situation. A blank or unrecognized question still receives a complete reading. The selected topic is only a fallback for the subject; it does not determine the cast's tendency.
 
-For this example, the app recognizes a job application even when the topic is “Personal growth.” It explicitly identifies OAI as an assumed abbreviation for OpenAI, leaves unknown roles/stages unknown, and starts with matching a real vacancy to evidence. Selecting “Interview scheduled” and “Product” changes the plan to interview format, a product case, and spoken reasoning. Selecting “Waiting after interviews” changes it to a measured follow-up and keeping alternatives moving.
+1. The **primary hexagram** supplies the starting theme. Each of the 64 hexagrams has an original English and Chinese summary.
+2. **Moving lines** identify the points of change, numbered from the bottom. Every moving position is included. Six moving lines are not reduced to one arbitrarily dominant line.
+3. The **relating hexagram**, when present, supplies a further emphasis and can change the short conclusion and suggestion. An unchanging cast stays with the primary theme.
 
-The same cast does not make an employer more or less likely to hire someone. The practical plan is driven by the question and confirmed context; the cast changes the symbolic application. Hexagram 16 to 31 changes lines 3 and 5 in bottom-to-top order. No generic position prompt is presented as those individual classical line texts.
+For composition, the profiles use six editorial themes: movement, gradual growth, waiting, uncertainty, repair, and mutual response. These categories are a modern writing framework, not a classical formula, score, probability, or claim to professional divination accuracy. Different hexagrams within a theme retain their own named reason and symbolic meaning.
 
-## Time scope and causal explanations (v1.3)
+The result may describe a situation as unclear or unsettled. It never treats missing income, a job profile, or other undisclosed facts as a reason to withhold a reading. The editor offers only the question and time period. Legacy financial or profile inputs do not affect the interpretation.
 
-The assessment now states a time window, its reasoning, what would change the judgment, and an initial review date. A selected window takes priority over the question. Otherwise bounded English/Chinese rules recognize future durations and ISO deadlines; ambiguous or missing durations use a visibly provisional three months. Relative dates start at the original cast's UTC day and never move forward when a reading is reopened. The calendar uses UTC consistently across the header, scope, and exports; month additions clamp to the last valid day. Expired windows are labeled. A custom end date must be real and on or after the cast date.
+## Moving-line wording
 
-Reasons label their provenance: an explicit phrase from the question, a chosen condition, calculation inputs, or missing information. Conservative rules reject common negated, hypothetical, and resolved conditions. Users can correct the interpretation with external-condition/progress selectors; the free text parser is not general language understanding. “Only a fixed salary” is an existing income path, not proof that a goal cannot be achieved. “Poor environment” alone does not establish a specific cause. A cast cannot supply missing income, resource, demand, or hiring facts.
+Most notes are **modern interpretations of a line's position**, explicitly labeled that way. A positional note is not presented as the particular hexagram's classical line text.
 
-Income questions offer optional savings arithmetic: target amount, current amount set aside, and monthly surplus after expenses/other commitments, using one currency. Projected amount is current savings plus monthly surplus times the horizon. Required monthly pace is the remaining goal divided by the horizon. No investment growth or windfalls are assumed. Calendar month/year presets use their exact month count; other periods use 30.4375 days per month and are labeled approximate. Negative surplus is supported and can create a shortfall even if the goal is met today. Incomplete numbers produce no projection. Budget numbers are conditional planning inputs, not a prediction or a definition of being wealthy.
+Two reviewed exceptions are included for Enthusiasm (16):
 
-The first review falls within the window: halfway through a window of up to seven days, seven days into a window of up to 31 days, otherwise 30 days in. These are editorial checkpoints, not divination-based event dates. Near-term task labels adapt to short deadlines; employer deadlines and explicit relationship boundaries retain priority. All fields survive journal backups, language changes, and text export.
+- Line 3: an original paraphrase emphasizing hesitation and delay.
+- Line 5: an original paraphrase emphasizing continuing constraint with the central foundation remaining. The historical illness imagery is not used to diagnose a visitor.
 
-## Sources and how they are used
+These carry a different label from generic position notes. In the screenshot fixture `[8,8,6,7,6,8]`, the primary hexagram is Enthusiasm (16), the moving positions are 3 and 5, and the relating hexagram is Influence (31). The explanation uses **Enthusiasm's** third and fifth lines; it does not substitute Influence's line texts. Its concise Chinese reason is:
 
-The v1.4 reading opens with a short answer, reason, and one next step. The time window, fixed dates, and initial review date stay visible. The existing reasoning, source notes, full action plan, and symbols are available in closed disclosures. Short answers reuse the normalized context and savings calculation, preserve no-contact and specialist boundaries, and leave unknown facts unknown. Partial savings inputs identify only the missing fields. Downloads use the short version and preserve the visitor's original question, notes, action, and outcome. Saving the suggested action writes only the next step and its dates; replacing an existing personal action still requires confirmation.
+> 豫卦有发动之意，三、五爻又带迟疑与牵制；变咸，重在相互回应。
 
-- [OpenAI interview guide](https://openai.com/interview-guide/): official process overview, role-dependent assessments, reasoning and communication, and interview-specific tool rules. Used only for OpenAI-specific source notes; exact timelines, open vacancies, pay, and hiring probabilities are not inferred or hardcoded. Example work artifacts, three-item checklists, and practice schedules are our editorial suggestions, not OpenAI requirements.
-- [Y Combinator: user interview recap](https://www.ycombinator.com/blog/startup-school-week-1-recap-kevin-hale-and-eric-migicovsky/): learn about users’ actual experiences and workarounds instead of seeking hypothetical approval.
-- [Y Combinator: planning an MVP](https://www.ycombinator.com/library/6f-how-to-plan-an-mvp): use a small functional version to learn from real usage. Our sample sizes and seven-day plan are small test suggestions, not proof of product-market fit or universal success thresholds.
-- [Harvard career services: evaluating offers](https://careerservices.fas.harvard.edu/resources/harvard-college-evaluating-and-negotiating-job-and-internship-offers/): clarify written conditions and compare opportunities with personal priorities.
-- [Gottman Institute: softening start-up](https://www.gottman.com/blog/softening-startup/): discuss specific behavior, feelings, and a workable request without attacking character. Example messages are original. Explicit no-contact boundaries take precedence over a symbolic interpretation.
-- [The Learning Scientists: retrieval practice](https://www.learningscientists.org/blog/2016/6/23-1): independent recall, checking errors, and later practice. Our timing and exercise examples are editorial suggestions.
-- [Consumer Financial Protection Bureau: My new money goal](https://files.consumerfinance.gov/f/documents/cfpb_my-new-money-goal_worksheet.pdf): define an amount and deadline, compare the required saving pace with money available after expenses, and adjust the goal, deadline, income, or spending. Used for the optional savings target workflow, not wealth predictions.
-- [Consumer Financial Protection Bureau: Cash flow budget](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf): track when income and expenses occur. A monthly average can hide a shortfall within the month; the app's projection does not replace a cash-flow budget.
-- [Chinese Text Project: Book of Changes](https://ctext.org/book-of-changes), [original 豫 text](https://zh.wikisource.org/wiki/周易/豫), and [original 咸 text](https://zh.wikisource.org/wiki/周易/咸): historical grounding for the symbolic vocabulary. No copyrighted modern translation is reproduced.
-- [增刪卜易](https://zh.wikisource.org/zh/增刪卜易): illustrates the additional traditional layers of question categories, 用神, 世应, 日辰, 月将, and 动变. This app does not implement those layers and must not claim complete Na Jia divination.
+## Primary sources and editorial use
 
-## Boundaries and maintenance
+- [Chinese Text Project: Book of Changes](https://ctext.org/book-of-changes): historical reference for hexagram names and traditional material. The app's 64 short profiles are original summaries, not a complete translation of this source.
+- [Book of Changes: 豫](https://zh.wikisource.org/wiki/周易/豫): reviewed for the third- and fifth-line paraphrases above and the theme of initiating movement.
+- [Book of Changes: 咸](https://zh.wikisource.org/wiki/周易/咸): reviewed for receptivity and mutual response. This does not establish another person's actual feelings or willingness.
+- [Book of Changes: 損](https://zh.wikisource.org/wiki/周易/損): reviewed to avoid equating decrease with inevitable financial loss. The money reading emphasizes reducing burdens and preserving what matters.
+- [Book of Changes: 益](https://zh.wikisource.org/wiki/周易/益): reviewed for increase, benefit, and the limits of excessive seeking. The reading does not promise a windfall or investment return.
 
-- Routing uses explicit local patterns, not general semantic understanding. Unknown or ambiguous facts must remain unknown. The form is the authoritative correction mechanism.
-- No invented probabilities, dates of future events, hidden feelings, recruiter decisions, or guarantees. For specialist medical, legal, or financial topics, the answer helps organize facts for qualified guidance rather than pretending a cast can decide them.
-- Date labels on the action plan are suggested work schedules, not predictions. Employer instructions and actual deadlines take precedence.
-- Original questions, notes, and manually chosen actions stay intact. Using a plan asks before replacing an existing action. Share links contain only the cast, never the context or plan.
-- Context is an optional normalized field in the existing v1 journal schema. Existing backups are accepted unchanged. Exported readings include the current guidance and sources; saved custom actions remain the user’s text.
-- Curated advice may evolve with releases. The latest explanation is recomputed when reopening a reading, while the original cast and saved text are retained. Save a text download for a fixed snapshot.
-- When extending coverage, add bilingual examples, negation cases, unknown-stage cases, data round trips, and tests proving that stage/role changes materially alter the answer. Keep source notes dated and distinguish authored advice from claims supported by sources.
+The explanation links to the general historical source and the specific reviewed page when relevant. Generic position notes remain labeled as original editorial content. No per-question live research is claimed.
+
+## Time scope
+
+A selected window takes priority over the question. Otherwise bounded English/Chinese rules recognize future durations and ISO deadlines; ambiguous or missing durations use a visibly provisional three months. Relative dates start at the original cast's UTC day and never move forward when a reading is reopened. The header, window, and exports use UTC consistently. Month additions clamp to the last valid day, expired windows are labeled, and a custom end date must be real and on or after the cast date.
+
+The window is **the period the visitor is asking about**, not an event date calculated from the cast. Moving line 3 does not mean three months. Review checkpoints are also editorial: halfway through a window of up to seven days, seven days into a window of up to 31 days, otherwise 30 days in. They always stay within the selected window.
+
+## Data and compatibility
+
+Generated interpretations are recomputed with the current release, including when opening an old journal entry. Original questions, notes, chosen actions, outcomes, cast values, and dates remain intact. Previously stored profile and savings fields remain in compatible backups but are no longer collected or consulted. Saving a new suggested action still asks before replacing an existing personal action.
+
+Text downloads include the short interpretation, dates, source links, and original journal text. Anonymous share links contain only six line values, so they do not transmit the question, selected period, or notes. All interpretation runs in the browser.
+
+## Scope and limitations
+
+This is a six-line I Ching product inspired by Liu Yao. It does not implement full Na Jia, calendrical strength, Six Relatives, Six Spirits, or traditional event-timing calculations. There are no factual predictions of hiring, wealth, illness, legal outcomes, or another person's thoughts. An explicitly stated no-contact boundary takes priority over a symbolic suggestion to communicate. Sensitive questions retain symbolic language and do not turn the cast into a diagnosis, investment instruction, or legal determination.
+
+The release replaces the earlier practical-plan and savings-calculator engines. Historical QA sections describe those older releases; they are not the current interpretation method.

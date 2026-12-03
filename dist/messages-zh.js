@@ -191,5 +191,18 @@ export const ZH_MESSAGES = {
 "Your reading":"这次解读",
 "Save this next step":"记下这个行动",
 "See the hexagrams":"看卦象",
-"My notes":"写日记"
+"My notes":"写日记",
+"SYMBOLIC READING":"卦象倾向",
+"Why this cast":"卦象依据",
+"What the cast suggests":"卦象建议",
+"Symbolic guidance, not a promised outcome.":"象意解读，仅供参考。",
+"Edit question or period":"改问题或期限",
+"Primary hexagram":"本卦",
+"Relating hexagram":"变卦",
+"Write what you want to ask.":"写下你想问的事。",
+"A question, or hold it in mind":"可以写下来，也可以默念",
+"Reading the cast":"怎样看卦象",
+"Your question sets the subject. The reading comes from the primary hexagram, all moving lines, and the relating hexagram. No profile or financial details are needed.":"问题决定解读哪件事。回答来自本卦、全部动爻和变卦，不需要填写个人资料或财务信息。",
+"Each of the 64 hexagrams has an original symbolic summary. Moving positions and the relating hexagram add the change in emphasis. These are curated interpretations, not live AI or facts about your circumstances.":"六十四卦各有象意，动爻和变卦说明重点怎样变化。这些是整理好的原创解读，不是实时 AI，也不是对你现实处境的事实判断。",
+"Classical text links and modern line-position notes are labeled in the full explanation. The chosen time window stays fixed; it is not an event date calculated from the cast.":"详细解释会标明古籍来源与现代爻位提示。所选时间范围保持固定，不是由卦象算出的应期。"
 };
